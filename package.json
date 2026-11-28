@@ -1,0 +1,18 @@
+{
+  "name": "finwisemy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FinWiseMY Android, administrator portal and API prototype",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names ADMIN,API --prefix-colors cyan,green \"npm:admin:dev\" \"npm:api:dev\"",
+    "mobile:start": "npm --prefix apps/mobile start",
+    "mobile:android": "npm --prefix apps/mobile run android",
+    "admin:dev": "npm --prefix apps/admin run dev",
+    "admin:build": "npm --prefix apps/admin run build",
+    "api:dev": "npm --prefix services/api run start:dev",
+    "check": "npm --prefix apps/mobile run typecheck && npm --prefix apps/mobile run lint && npm --prefix apps/mobile run test -- --runInBand && npm --prefix apps/admin run lint && npm --prefix apps/admin run test && npm --prefix apps/admin run build && npm --prefix services/api run lint && npm --prefix services/api run test && npm --prefix services/api run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

@@ -1,0 +1,21 @@
+.page { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; background: var(--color-background); }
+.brandPanel {
+  display: flex; flex-direction: column; justify-content: center; gap: var(--space-xl);
+  padding: var(--space-xxxl) clamp(var(--space-xxl), 6vw, 6rem);
+  background: linear-gradient(160deg, var(--color-brand-from), var(--color-brand-to)); color: var(--color-on-brand);
+}
+.brand { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--font-lg); font-weight: var(--weight-bold); }
+.brandMark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--color-on-brand); color: var(--color-brand-to); }
+.headline { margin: 0; font-size: var(--font-xxl); line-height: 1.2; font-weight: var(--weight-semibold); letter-spacing: -0.01em; max-width: 30rem; }
+.lead { margin: var(--space-sm) 0 0; font-size: var(--font-md); line-height: 1.6; max-width: 32rem; opacity: 0.9; }
+.points { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.point { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--font-sm); opacity: 0.95; }
+.formPanel { display: grid; place-items: center; padding: var(--space-xxl); }
+.form { width: min(26rem, 100%); display: grid; gap: var(--space-lg); padding: var(--space-xxl); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.title { margin: 0; font-size: var(--font-title); font-weight: var(--weight-semibold); color: var(--color-text); }
+.subtitle { margin: var(--space-xxs) 0 0; color: var(--color-text-muted); }
+
+@media (max-width: 880px) {
+  .page { grid-template-columns: 1fr; }
+  .brandPanel { display: none; }
+}

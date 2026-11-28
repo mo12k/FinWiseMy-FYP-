@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+coverage/
+.env
+.env.local
+*.log
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/.git-scaffold-backup/
+
+.idea/
+*.tsbuildinfo
+apps/mobile/src/config/env.ts

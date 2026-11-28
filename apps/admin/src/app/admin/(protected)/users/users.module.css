@@ -1,0 +1,8 @@
+.banner { margin-bottom: var(--space-lg); }
+.actions { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-xs); }
+.viewLink {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xxs); min-width: 5.5rem; min-height: 2.25rem; padding: 0 var(--space-sm);
+  border-radius: var(--radius-md); color: var(--color-primary); font-size: var(--font-sm); font-weight: var(--weight-semibold); text-decoration: none;
+}
+.viewLink:hover { background: var(--color-primary-tint); }
+.viewLink:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }

@@ -1,0 +1,6 @@
+.banner { margin-bottom: var(--space-lg); }
+.form { display: grid; gap: var(--space-lg); }
+/* Every number field has the same fixed width and is never stretched to the page width. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 17rem); gap: var(--space-md) var(--space-lg); align-items: start; }
+.total { margin-top: var(--space-md); font-size: var(--font-sm); color: var(--color-text-muted); }
+.total strong { color: var(--color-text); }
