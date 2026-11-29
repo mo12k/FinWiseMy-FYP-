@@ -12,3 +12,6 @@ apps/mobile/.git-scaffold-backup/
 .idea/
 *.tsbuildinfo
 apps/mobile/src/config/env.ts
+
+# Local Android SDK configuration
+apps/mobile/android/local.properties

@@ -8,7 +8,7 @@ import {colors as tokens, palette} from './tokens';
  */
 export const colors = {
   background: tokens.background, surface: tokens.surface, ink: tokens.text, muted: tokens.textMuted,
-  primary: tokens.primary, primaryDark: tokens.primaryPressed, primarySoft: tokens.primarySoft, warm: tokens.warningSoft,
+  primary: tokens.primary, primaryDark: tokens.primaryPressed, primarySoft: tokens.primarySoft, dangerSoft: tokens.dangerSoft, warm: tokens.warningSoft,
   warning: tokens.warning, warningSoft: tokens.warningSoft, danger: tokens.danger, border: tokens.border, success: tokens.success,
   wallet: palette.teal900, walletHighlight: palette.teal600, transactionIn: tokens.success, transactionOut: tokens.danger,
 };

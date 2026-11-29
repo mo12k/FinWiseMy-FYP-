@@ -9,6 +9,7 @@ import {useLogout} from '../account/formHooks';
 import {budgetRemaining, budgetStatus, budgetUtilisation, confirmedWalletFlow, currency, goalProgress, goalRemaining, goalSaved} from '../../models';
 import type {RootStackParamList} from '../../navigation/routeTypes';
 import {colors} from '../../theme/theme';
+import {Icon, IconName} from '../../components/Icon';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 const useRootNavigation = () => useNavigation<Navigation>();
@@ -88,23 +89,31 @@ export function MoreScreen() {
     else navigation.navigate('MerchantApplication');
   };
   const merchantHint = account.merchantStatus === 'Not applied' ? 'Apply to sell with FinWiseMY' : `Application status: ${account.merchantStatus}`;
-  return <Screen safeTop><Eyebrow>{account.workspace === 'merchant' ? 'Merchant workspace' : 'Personal workspace'}</Eyebrow><Text style={styles.screenTitle}>More</Text>
-    <Menu label="Cash Flow" hint="Wallet inflows, outflows and net flow" glyph="CF" onPress={() => navigation.navigate('CashFlow')} />
-    <Menu label="Spending Insights" hint="Confirmed expense spending by category" glyph="SI" onPress={() => navigation.navigate('SpendingInsights')} />
-    <Menu label="Financial Guidance" hint="Rule-based messages and allocation reference" glyph="FG" onPress={() => navigation.navigate('GuidanceHome')} />
-    <Menu label="My Profile" hint="Personal details, phone number and password" glyph="MP" onPress={() => navigation.navigate('Profile')} />
-    <Menu label="Wallet PIN" hint={account.hasPin ? 'Change or reset your PIN' : 'Not set yet'} glyph="PIN" onPress={() => navigation.navigate('Security')} />
-    <Menu label={account.merchantStatus === 'Not applied' ? 'Become a Merchant' : 'Merchant Application'} hint={merchantHint} glyph="MR" onPress={openMerchant} />
-    {account.merchantStatus !== 'Not applied' ? <Menu label="Switch Workspace" hint="Personal or merchant" glyph="SW" onPress={() => navigation.navigate('SwitchWorkspace')} /> : null}
-    <Menu label="Notification Preferences" hint="Choose your in-app messages" glyph="NP" onPress={() => navigation.navigate('NotificationPreferences')} />
-    <Menu label="Privacy Notice" hint="How financial and optional AI data is used" glyph="PN" onPress={() => navigation.navigate('PrivacyNotice')} />
-    <Button label="Log Out" variant="danger" onPress={requestLogout} />
+  return <Screen safeTop contentStyle={styles.settingsScreen}><Eyebrow>{account.workspace === 'merchant' ? 'Merchant workspace' : 'Personal workspace'}</Eyebrow><Text style={styles.screenTitle}>Settings</Text>
+    <SettingsGroup title="Financial tools">
+      <SettingsOption icon="income" title="Cash Flow" subtitle="Wallet inflows, outflows and net flow" onPress={() => navigation.navigate('CashFlow')} />
+      <SettingsOption icon="budget" title="Spending Insights" subtitle="Confirmed expense spending by category" onPress={() => navigation.navigate('SpendingInsights')} />
+      <SettingsOption icon="info" title="Financial Guidance" subtitle="Rule-based messages and allocation reference" onPress={() => navigation.navigate('GuidanceHome')} />
+    </SettingsGroup>
+    <SettingsGroup title="Account & profile">
+      <SettingsOption icon="profile" title="Personal Information" subtitle="Personal details, phone number and password" onPress={() => navigation.navigate('Profile')} />
+      <SettingsOption icon="store" title={account.merchantStatus === 'Not applied' ? 'Become a Merchant' : 'Merchant Application'} subtitle={merchantHint} onPress={openMerchant} />
+      {account.merchantStatus !== 'Not applied' ? <SettingsOption icon="swap" title="Switch Workspace" subtitle="Personal or merchant workspace" onPress={() => navigation.navigate('SwitchWorkspace')} /> : null}
+    </SettingsGroup>
+    <SettingsGroup title="App preferences">
+      <SettingsOption icon="notifications" title="Notification Preferences" subtitle="Choose your in-app messages" onPress={() => navigation.navigate('NotificationPreferences')} />
+    </SettingsGroup>
+    <SettingsGroup title="Security & privacy">
+      <SettingsOption icon="pin" title="Wallet PIN" subtitle={account.hasPin ? 'Change or reset your PIN' : 'Not set yet'} onPress={() => navigation.navigate('Security')} />
+      <SettingsOption icon="privacy" title="Privacy Notice" subtitle="How financial and optional AI data is used" onPress={() => navigation.navigate('PrivacyNotice')} />
+    </SettingsGroup>
+    <View style={styles.dangerCard}><View style={styles.dangerCopy}><Text style={styles.dangerTitle}>Sign out</Text><Text style={styles.dangerSubtitle}>Log out of your FinWiseMY account</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Log Out" onPress={requestLogout} style={({pressed}) => [styles.logoutButton, pressed && styles.pressed]}><Icon name="logout" size={19} color={colors.danger} /><Text style={styles.logoutText}>Log Out</Text></Pressable></View>
     {dialog}
   </Screen>;
 }
-function Menu({label, hint, glyph, onPress}: {label: string; hint: string; glyph: string; onPress: () => void}) { return <Card onPress={onPress} compact><View style={styles.menuRow}><View style={styles.menuIcon}><Text style={styles.menuGlyph}>{glyph}</Text></View><View style={styles.menuText}><Text style={styles.cardTitle}>{label}</Text><Body muted>{hint}</Body></View><Text style={styles.chevron}>›</Text></View></Card>; }
-
-const styles = StyleSheet.create({
+function SettingsGroup({title, children}: React.PropsWithChildren<{title: string}>) { return <View style={styles.settingsGroup}><Text style={styles.settingsSectionTitle}>{title}</Text><View style={styles.settingsCard}>{children}</View></View>; }
+function SettingsOption({icon, title, subtitle, onPress}: {icon: IconName; title: string; subtitle: string; onPress: () => void}) { return <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${subtitle}`} onPress={onPress} style={({pressed}) => [styles.settingsRow, pressed && styles.settingsRowPressed]}><View style={styles.settingsIcon}><Icon name={icon} size={20} color={colors.primary} /></View><View style={styles.settingsText}><Text style={styles.settingsTitle}>{title}</Text><Text style={styles.settingsSubtitle}>{subtitle}</Text></View><Icon name="chevronRight" size={20} color={colors.muted} /></Pressable>; }
+const styles = StyleSheet.create({settingsScreen: {paddingBottom: 36}, settingsGroup: {gap: 8}, settingsSectionTitle: {fontSize: 15, fontWeight: '800', color: colors.ink, paddingHorizontal: 3}, settingsCard: {backgroundColor: '#FFF', borderRadius: 20, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.border, overflow: 'hidden'}, settingsRow: {minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: colors.border}, settingsRowPressed: {opacity: 0.65}, settingsIcon: {width: 42, height: 42, borderRadius: 14, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center'}, settingsText: {flex: 1, gap: 3}, settingsTitle: {fontSize: 15, fontWeight: '800', color: colors.ink}, settingsSubtitle: {fontSize: 12, lineHeight: 17, color: colors.muted}, dangerCard: {backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: colors.danger, borderRadius: 20, padding: 16, gap: 14}, dangerCopy: {gap: 3}, dangerTitle: {fontSize: 15, fontWeight: '800', color: colors.danger}, dangerSubtitle: {fontSize: 12, color: colors.muted}, logoutButton: {minHeight: 46, borderWidth: 1, borderColor: colors.danger, borderRadius: 14, backgroundColor: '#FFF', flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center'}, logoutText: {fontSize: 14, fontWeight: '800', color: colors.danger},
   homeScreen: {paddingTop: 10}, appHeader: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}, brand: {fontSize: 24, fontWeight: '900', letterSpacing: -0.8, color: colors.ink}, greeting: {fontSize: 13, color: colors.muted, marginTop: 2}, headerActions: {flexDirection: 'row', gap: 9}, headerButton: {width: 42, height: 42, borderRadius: 15, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center'}, headerGlyph: {fontSize: 15, fontWeight: '900', color: colors.primaryDark}, badge: {position: 'absolute', right: -4, top: -5, minWidth: 18, height: 18, borderRadius: 99, paddingHorizontal: 4, backgroundColor: colors.danger, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.background}, badgeText: {fontSize: 9, fontWeight: '900', color: '#FFF'},
   walletHero: {backgroundColor: colors.wallet, borderRadius: 25, padding: 20, gap: 9, shadowColor: '#062B25', shadowOpacity: 0.18, shadowRadius: 18, shadowOffset: {width: 0, height: 9}, elevation: 5}, walletHeroTop: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}, walletLabel: {fontSize: 13, fontWeight: '700', color: '#BFE6DE'}, walletPill: {fontSize: 9, fontWeight: '900', color: '#DDF9F3', borderWidth: 1, borderColor: '#3D766B', borderRadius: 99, paddingHorizontal: 8, paddingVertical: 4}, walletAmount: {fontSize: 38, lineHeight: 46, fontWeight: '900', letterSpacing: -1.3, color: '#FFF'}, walletHeroBottom: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}, walletMeta: {fontSize: 12, color: '#BFE6DE'}, walletLink: {fontSize: 12, color: '#FFF', fontWeight: '800'},
   quickActions: {flexDirection: 'row', justifyContent: 'space-between', gap: 7, paddingVertical: 2}, quickAction: {flex: 1, minWidth: 0, alignItems: 'center', gap: 7}, quickIcon: {width: 51, height: 51, borderRadius: 18, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center'}, quickGlyph: {fontSize: 23, fontWeight: '900', color: colors.primaryDark}, quickLabel: {fontSize: 11, lineHeight: 14, textAlign: 'center', fontWeight: '800', color: colors.ink}, pressed: {opacity: 0.66},

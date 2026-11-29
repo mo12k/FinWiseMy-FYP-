@@ -1,5 +1,6 @@
 import React from 'react';
-import {StyleSheet, Text} from 'react-native';
+import {StyleSheet} from 'react-native';
+import {Icon, IconName} from '../components/Icon';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -28,17 +29,16 @@ import {colors} from '../theme/theme';
 
 const Root = createNativeStackNavigator<RootStackParamList>();
 const Tabs = createBottomTabNavigator<MainTabParamList>();
-const icons: Record<keyof MainTabParamList, string> = {Home: '⌂', Wallet: '▣', Budgets: '◫', Savings: '◇', More: '•••'};
-const tabIcons = Object.fromEntries(Object.entries(icons).map(([name, icon]) => [name, ({color}: {color: string}) => <Text style={[styles.icon, {color}]}>{icon}</Text>])) as Record<keyof MainTabParamList, ({color}: {color: string}) => React.JSX.Element>;
+const icons: Record<keyof MainTabParamList, IconName> = {Home: 'home', Wallet: 'wallet', Budgets: 'budget', Savings: 'savings', More: 'settings'};
 
 function MainTabs() {
   const insets = useSafeAreaInsets();
-  return <Tabs.Navigator screenOptions={({route}) => ({headerShown: false, tabBarActiveTintColor: colors.primary, tabBarInactiveTintColor: colors.muted, tabBarHideOnKeyboard: true, tabBarStyle: [styles.tabBar, {height: 62 + insets.bottom, paddingBottom: Math.max(insets.bottom, 7)}], tabBarLabelStyle: styles.tabLabel, tabBarIcon: tabIcons[route.name]})}>
+  return <Tabs.Navigator screenOptions={({route}) => ({headerShown: false, tabBarActiveTintColor: colors.primary, tabBarInactiveTintColor: colors.muted, tabBarHideOnKeyboard: true, tabBarStyle: [styles.tabBar, {height: 62 + insets.bottom, paddingBottom: Math.max(insets.bottom, 7)}], tabBarLabelStyle: styles.tabLabel, tabBarIcon: ({color, focused}) => <Icon name={icons[route.name]} size={22} color={color} strokeWidth={focused ? 2.5 : 1.8} />})}>
     <Tabs.Screen name="Home" component={HomeScreen} />
     <Tabs.Screen name="Wallet" component={WalletScreen} />
     <Tabs.Screen name="Budgets" component={BudgetListScreen} />
     <Tabs.Screen name="Savings" component={SavingsListScreen} />
-    <Tabs.Screen name="More" component={MoreScreen} />
+    <Tabs.Screen name="More" component={MoreScreen} options={{title: 'Settings'}} />
   </Tabs.Navigator>;
 }
 
@@ -86,4 +86,4 @@ export function RootNavigator() {
   </Root.Navigator>;
 }
 
-const styles = StyleSheet.create({tabBar: {paddingTop: 7, backgroundColor: colors.surface, borderTopColor: colors.border, borderTopWidth: 1}, tabLabel: {fontSize: 11, fontWeight: '800'}, icon: {fontSize: 20, fontWeight: '900'}});
+const styles = StyleSheet.create({tabBar: {paddingTop: 7, backgroundColor: colors.surface, borderTopColor: colors.border, borderTopWidth: 1}, tabLabel: {fontSize: 11, fontWeight: '800'}});
