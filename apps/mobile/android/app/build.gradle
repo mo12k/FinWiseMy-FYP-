@@ -77,6 +77,14 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
+    // Keep React Native's CMake object paths short on Windows. The generated
+    // paths under app/.cxx can exceed MAX_PATH once codegen source paths are added.
+    externalNativeBuild {
+        cmake {
+            buildStagingDirectory = new File(System.getProperty("java.io.tmpdir"), "FinWiseMYMobile-cmake")
+        }
+    }
+
     namespace "com.finwisemymobile"
     defaultConfig {
         applicationId "com.finwisemymobile"
