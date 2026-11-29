@@ -94,7 +94,7 @@ describe('account screens behave', () => {
     await press(tree, 'Send Reset Link');
     await flush();
     expect(text(tree)).toContain(UC02.M3);
-    expect(text(tree)).toContain('DEMO ONLY');
+    expect(text(tree)).not.toContain('DEMO ONLY');
   });
 
   it('Reset Password shows M7 and a way to get a new link when the link is expired', async () => {

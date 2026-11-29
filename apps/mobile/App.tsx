@@ -3,21 +3,21 @@ import {StatusBar} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {ToastProvider} from './src/components';
-import {DemoStoreProvider} from './src/demo/DemoStore';
+import {AppStoreProvider} from './src/store/AppStore';
 import {RootNavigator} from './src/navigation/RootNavigator';
 import {navigationTheme} from './src/theme/theme';
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <DemoStoreProvider>
+      <AppStoreProvider>
         <NavigationContainer theme={navigationTheme}>
           <StatusBar barStyle="dark-content" />
           <ToastProvider>
             <RootNavigator />
           </ToastProvider>
         </NavigationContainer>
-      </DemoStoreProvider>
+      </AppStoreProvider>
     </SafeAreaProvider>
   );
 }
