@@ -16,9 +16,12 @@ const initialBudgets: Budget[] = [
   {id: 'transport', category: 'Transport', month: 'November 2026', limit: 200, originalLimit: 200, spent: 170, threshold: 80},
   {id: 'shopping', category: 'Shopping', month: 'November 2026', limit: 180, originalLimit: 180, spent: 90, threshold: 80},
 ];
-const initialGoals: SavingsGoal[] = [{id: 'emergency', name: 'Emergency Fund', target: 1200, targetDate: '31/03/2027', notes: 'Build a starter emergency buffer.', contributions: [
-  {id: 'c1', amount: 150, date: '05/11/2026', note: 'Monthly contribution'}, {id: 'c2', amount: 150, date: '15/11/2026', note: 'Extra savings'},
-]}];
+const initialGoals: SavingsGoal[] = [
+  {id: 'emergency', name: 'Emergency Fund', target: 1200, targetDate: '31/03/2027', notes: 'Build a starter emergency buffer.', contributions: [
+    {id: 'c1', amount: 150, date: '05/11/2026', note: 'Monthly contribution'}, {id: 'c2', amount: 150, date: '15/11/2026', note: 'Extra savings'},
+  ]},
+  {id: 'travel', name: 'Japan trip', target: 2400, targetDate: '30/09/2027', notes: 'Save for a week in Japan.', contributions: [{id: 'c3', amount: 600, date: '01/11/2026', note: 'Travel fund'}]},
+];
 const initialTransactions: WalletTransaction[] = [
   {id: 'tx-food-1', merchant: 'Fresh Mart', type: 'QR payment', date: '17/11/2026', amount: 45, direction: 'outflow', status: 'Confirmed', expenseEligible: true, category: 'Food'},
   {id: 'tx-transfer-in', merchant: 'Aiman Rahman', type: 'Transfer received', date: '15/11/2026', amount: 200, direction: 'inflow', status: 'Confirmed', expenseEligible: false},

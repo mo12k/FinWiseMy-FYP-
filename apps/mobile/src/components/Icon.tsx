@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  AlertCircle, AlertTriangle, ArrowLeft, ArrowLeftRight, Banknote, Bell, Briefcase, ChartPie, Check, CheckCircle2, ChevronRight, Eye, EyeOff, FileText, House, Inbox,
-  Info, KeyRound, Lock, LockKeyhole, LogOut, Mail, Pencil, PiggyBank, Phone, Settings2, Shield, ShieldCheck, Store, User, UserRound, Wallet, XCircle,
+  AlertCircle, AlertTriangle, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpRight, Banknote, Bell, Briefcase, CarFront, ChartPie, Check, CheckCircle2, ChevronRight, CircleUserRound, Coffee, Copy, CreditCard, Eye, EyeOff, FileText, Flashlight, House, Image, Inbox,
+  Info, KeyRound, Landmark, Lock, LockKeyhole, LogOut, Mail, Pencil, PiggyBank, Phone, Plus, PlusCircle, QrCode, ScanLine, Search, Send, Share2, ShoppingBag, Settings2, Shield, ShieldCheck, Store, User, UserRound, Wallet, XCircle,
 } from 'lucide-react-native';
 import {colors} from '../theme/tokens';
 
@@ -43,6 +43,25 @@ const icons = {
   notifications: Bell,
   privacy: Shield,
   pin: LockKeyhole,
+  scan: ScanLine,
+  send: Send,
+  receive: ArrowDownLeft,
+  add: Plus,
+  inflow: ArrowDownLeft,
+  outflow: ArrowUpRight,
+  qrCode: QrCode,
+  plusCircle: PlusCircle,
+  copy: Copy,
+  flashlight: Flashlight,
+  gallery: Image,
+  share: Share2,
+  search: Search,
+  bank: Landmark,
+  card: CreditCard,
+  contact: CircleUserRound,
+  food: Coffee,
+  transport: CarFront,
+  shopping: ShoppingBag,
 } as const;
 
 export type IconName = keyof typeof icons;

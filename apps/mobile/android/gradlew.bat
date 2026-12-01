@@ -31,6 +31,20 @@
 @rem Set local scope for the variables with windows NT shell
 if "%OS%"=="Windows_NT" setlocal
 
+@rem Keep Gradle dependency transform paths short enough for Windows MAX_PATH.
+set "GRADLE_USER_HOME=%USERPROFILE%\.gradle"
+echo Using Gradle cache path: %USERPROFILE%\.gradle
+
+if defined JAVA_HOME if not exist "%JAVA_HOME%\bin\java.exe" set "JAVA_HOME="
+if not defined JAVA_HOME if exist "%ProgramFiles%\Java\jdk-17\bin\java.exe" set "JAVA_HOME=%ProgramFiles%\Java\jdk-17"
+if not defined JAVA_HOME if exist "%ProgramFiles%\Java\jdk-21\bin\java.exe" set "JAVA_HOME=%ProgramFiles%\Java\jdk-21"
+if not defined JAVA_HOME if exist "%ProgramFiles%\Java\jdk-23\bin\java.exe" set "JAVA_HOME=%ProgramFiles%\Java\jdk-23"
+if not defined JAVA_HOME if exist "%ProgramFiles%\Android\Android Studio\jbr\bin\java.exe" set "JAVA_HOME=%ProgramFiles%\Android\Android Studio\jbr"
+if defined JAVA_HOME (
+    set "PATH=%JAVA_HOME%\bin;%PATH%"
+    echo Using Java: %JAVA_HOME%
+)
+
 set DIRNAME=%~dp0
 if "%DIRNAME%"=="" set DIRNAME=.
 @rem This is normally unused

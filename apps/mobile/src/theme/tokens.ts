@@ -6,13 +6,13 @@
  * Status (NFR-11) is never shown by colour alone: StatusBadge always pairs it with text and an icon.
  */
 export const palette = {
-  teal900: '#083F3C',
-  teal700: '#0B5D5B', // primary: calm deep teal (7.6:1 on white)
+  teal900: '#064E3B',
+  teal700: '#0F5132', // primary: deep emerald
   teal600: '#0F706D',
   teal100: '#DCEFEC',
   teal50: '#EFF7F6',
   white: '#FFFFFF',
-  grey50: '#F5F7F8',
+  grey50: '#F8FAFC',
   grey100: '#ECEFF1',
   grey200: '#DCE2E6',
   grey400: '#9AA6AE',
@@ -22,8 +22,8 @@ export const palette = {
   green50: '#E7F4EC',
   amber700: '#8A5300', // approaching (6.1:1)
   amber50: '#FFF4E0',
-  red700: '#B3261E', // exceeded / error (6.5:1)
-  red50: '#FCEBEA',
+  red700: '#E11D48',
+  red50: '#FEF2F2',
   blue700: '#1F5FA8', // information
   blue50: '#E8F0FA',
 } as const;
