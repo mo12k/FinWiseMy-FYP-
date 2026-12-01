@@ -7,5 +7,5 @@ export type {IconName} from './Icon';
 export {Banner, Card, Checkbox, ConfirmDialog, EmptyState, StatusBadge} from './Feedback';
 export type {Tone} from './Feedback';
 export {AppScreen, FormSection, Header} from './Layout';
-export {DemoShortcut, DetailRow, SettingsRow} from './Lists';
+export {DetailRow, SettingsRow} from './Lists';
 export {ToastProvider, useToast} from './Toast';

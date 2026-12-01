@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  AlertCircle, AlertTriangle, ArrowLeft, ArrowLeftRight, Banknote, Briefcase, Check, CheckCircle2, ChevronRight, Eye, EyeOff, FileText, Inbox,
-  Info, KeyRound, Lock, LogOut, Mail, Pencil, Phone, ShieldCheck, Store, User, Wallet, XCircle,
+  AlertCircle, AlertTriangle, ArrowLeft, ArrowLeftRight, Banknote, Bell, Briefcase, ChartPie, Check, CheckCircle2, ChevronRight, Eye, EyeOff, FileText, House, Inbox,
+  Info, KeyRound, Lock, LockKeyhole, LogOut, Mail, Pencil, PiggyBank, Phone, Settings2, Shield, ShieldCheck, Store, User, UserRound, Wallet, XCircle,
 } from 'lucide-react-native';
 import {colors} from '../theme/tokens';
 
@@ -35,11 +35,19 @@ const icons = {
   swap: ArrowLeftRight,
   income: Banknote,
   document: FileText,
+  home: House,
+  budget: ChartPie,
+  savings: PiggyBank,
+  settings: Settings2,
+  profile: UserRound,
+  notifications: Bell,
+  privacy: Shield,
+  pin: LockKeyhole,
 } as const;
 
 export type IconName = keyof typeof icons;
 
-export function Icon({name, size = 20, color = colors.text}: {name: IconName; size?: number; color?: string}) {
+export function Icon({name, size = 20, color = colors.text, strokeWidth = 2}: {name: IconName; size?: number; color?: string; strokeWidth?: number}) {
   const Component = icons[name];
-  return <Component size={size} color={color} strokeWidth={2} accessibilityElementsHidden importantForAccessibility="no" />;
+  return <Component size={size} color={color} strokeWidth={strokeWidth} accessibilityElementsHidden importantForAccessibility="no" />;
 }
