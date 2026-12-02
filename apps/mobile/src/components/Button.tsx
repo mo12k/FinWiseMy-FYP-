@@ -42,7 +42,7 @@ export function Button({label, onPress, variant = 'primary', loading = false, di
 const variants = {
   primary: {container: {backgroundColor: colors.primary}, pressed: {backgroundColor: colors.primaryPressed}, text: colors.onPrimary},
   secondary: {container: {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.primary}, pressed: {backgroundColor: colors.primaryTint}, text: colors.primary},
-  danger: {container: {backgroundColor: '#FEF2F2'}, pressed: {opacity: 0.8}, text: '#DC2626'},
+  danger: {container: {backgroundColor: colors.dangerSoft}, pressed: {opacity: 0.8}, text: colors.danger},
   ghost: {container: {backgroundColor: 'transparent'}, pressed: {backgroundColor: colors.primaryTint}, text: colors.primary},
 } as const;
 

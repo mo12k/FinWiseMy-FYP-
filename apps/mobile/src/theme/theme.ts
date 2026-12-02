@@ -1,5 +1,5 @@
 import {DefaultTheme} from '@react-navigation/native';
-import {colors as tokens, palette} from './tokens';
+import {colors as tokens} from './tokens';
 
 /**
  * LEGACY colour names used by the screens that have not been restyled yet.
@@ -8,9 +8,9 @@ import {colors as tokens, palette} from './tokens';
  */
 export const colors = {
   background: tokens.background, surface: tokens.surface, ink: tokens.text, muted: tokens.textMuted,
-  primary: tokens.primary, primaryDark: tokens.primaryPressed, primarySoft: tokens.primarySoft, primaryTint: tokens.primaryTint, dangerSoft: tokens.dangerSoft, warm: tokens.warningSoft,
+  primary: tokens.primary, primaryDark: tokens.primaryPressed, primaryPressed: tokens.primaryPressed, primarySoft: tokens.primarySoft, primaryTint: tokens.primaryTint, secondaryAccent: tokens.secondaryAccent, accentLight: tokens.accentLight, chartBar: tokens.chartBar, onPrimaryMuted: tokens.onPrimaryMuted, dangerSoft: tokens.dangerSoft, warm: tokens.primarySoft,
   warning: tokens.warning, warningSoft: tokens.warningSoft, danger: tokens.danger, border: tokens.border, borderStrong: tokens.borderStrong, success: tokens.success, successSoft: tokens.successSoft,
-  wallet: palette.teal900, walletHighlight: palette.teal600, transactionIn: tokens.success, transactionOut: tokens.danger,
+  wallet: tokens.primary, walletHighlight: tokens.secondaryAccent, transactionIn: tokens.income, transactionOut: tokens.expense,
 };
 
 export const navigationTheme = {

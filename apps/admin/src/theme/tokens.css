@@ -1,27 +1,30 @@
 /*
  * FinWiseMY admin design tokens. Components and pages use ONLY these variables:
  * no colour codes or pixel sizes inside page files.
- * Same palette as the mobile app (apps/mobile/src/theme/tokens.ts).
- * Every text colour is at least 4.5:1 on --color-surface and --color-background.
+ * Light-theme brand, neutral and semantic colours match apps/mobile/src/theme/tokens.ts.
+ * Check contrast for the actual foreground/background pairing of each token.
  * Light is the default. [data-theme="dark"] (set by the theme switch in the top bar) swaps the colours for the
  * whole portal; nothing else in the code needs to know which theme is active.
  */
 :root {
   /* Colours */
-  --color-primary: #0b5d5b;          /* calm deep teal, 7.6:1 on white */
-  --color-primary-pressed: #083f3c;
-  --color-primary-soft: #dcefec;
-  --color-primary-tint: #eff7f6;
+  --color-brand-primary: #243b53;    /* fixed Midnight Navy identity in both themes */
+  --color-primary: #243b53;
+  --color-primary-pressed: #192c40;
+  --color-primary-soft: #e8eef5;
+  --color-primary-tint: #e8eef5;      /* legacy selected-surface alias */
+  --color-secondary-accent: #527a9d;
+  --color-accent-light: #dce6ef;
   --color-on-primary: #ffffff;
 
-  --color-background: #f5f7f8;
+  --color-background: #f6f8fa;
   --color-surface: #ffffff;
-  --color-surface-muted: #eceff1;
-  --color-border: #dce2e6;
+  --color-surface-muted: #edf1f1;
+  --color-border: #d8e1e3;
   --color-border-strong: #9aa6ae;
 
   --color-text: #14212b;
-  --color-text-muted: #5a6872;
+  --color-text-muted: #52616b;
   --color-text-disabled: #9aa6ae;
 
   --color-success: #1c6b3f;          /* within limit / active */
@@ -32,13 +35,16 @@
   --color-danger-soft: #fcebea;
   --color-info: #1f5fa8;
   --color-info-soft: #e8f0fa;
+  --color-income: #1c6b3f;
+  --color-expense: #14212b;
+  --color-neutral-balance: #14212b;
 
   --color-overlay: rgba(20, 33, 43, 0.45);
   --color-focus: #1f5fa8;
 
-  /* Brand panel on the login page: deep teal in BOTH themes (not overridden in dark). */
-  --color-brand-from: #083f3c;
-  --color-brand-to: #0b5d5b;
+  /* Existing login panel gradient remains navy in both themes. */
+  --color-brand-from: #192c40;
+  --color-brand-to: #243b53;
   --color-on-brand: #ffffff;
 
   /* Typography */
@@ -82,13 +88,16 @@
   --control-height: 2.75rem;
 }
 
-/* Dark theme. Text on surface stays at least 4.5:1; on-primary is dark because the primary is light here. */
+/* Dark theme: keep the fixed navy brand token; use approved Ice Blue for readable
+ * interaction foregrounds and button fills against dark surfaces. */
 :root[data-theme="dark"] {
-  --color-primary: #5cc4bd;
-  --color-primary-pressed: #8ad8d2;
-  --color-primary-soft: #173a3a;
-  --color-primary-tint: #14282b;
-  --color-on-primary: #04201f;
+  --color-primary: #dce6ef;
+  --color-primary-pressed: #e8eef5;
+  --color-primary-soft: #243b53;
+  --color-primary-tint: #192c40;
+  --color-secondary-accent: #dce6ef;
+  --color-accent-light: #243b53;
+  --color-on-primary: #14212b;
 
   --color-background: #0e171b;
   --color-surface: #162126;
@@ -108,6 +117,9 @@
   --color-danger-soft: #3a1816;
   --color-info: #8ab8f0;
   --color-info-soft: #172a42;
+  --color-income: #6fd39a;
+  --color-expense: #e6edf0;
+  --color-neutral-balance: #e6edf0;
 
   --color-overlay: rgba(0, 0, 0, 0.6);
   --color-focus: #8ab8f0;

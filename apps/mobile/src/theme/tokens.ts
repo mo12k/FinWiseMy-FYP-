@@ -2,37 +2,45 @@
  * FinWiseMY mobile design tokens. Screens and components use ONLY these values:
  * no colour codes or pixel sizes inside screen files.
  *
- * Contrast: every text colour below is at least 4.5:1 on `surface` (#FFFFFF) and on `background`.
+ * Royal Indigo brand and neutral colours for every mobile screen.
+ * Check contrast for each foreground/background pair where a token is used;
+ * soft surfaces, borders and disabled colours are not standalone text colours.
  * Status (NFR-11) is never shown by colour alone: StatusBadge always pairs it with text and an icon.
  */
 export const palette = {
-  teal900: '#064E3B',
-  teal700: '#0F5132', // primary: deep emerald
-  teal600: '#0F706D',
-  teal100: '#DCEFEC',
-  teal50: '#EFF7F6',
+  indigo900: '#1E1B4B',
+  indigo700: '#312E81',
+  indigo600: '#4F46E5',
+  indigo300: '#A5B4FC',
+  indigo200: '#C7D2FE',
+  indigo100: '#E0E7FF',
+  indigo50: '#EEF2FF',
   white: '#FFFFFF',
-  grey50: '#F8FAFC',
-  grey100: '#ECEFF1',
-  grey200: '#DCE2E6',
-  grey400: '#9AA6AE',
-  grey600: '#5A6872', // muted text (5.7:1 on white)
-  grey900: '#14212B', // body text (16:1 on white)
-  green700: '#1C6B3F', // within limit / success (6.6:1)
+  grey50: '#F5F7FF',
+  grey100: '#EEF2FF',
+  grey200: '#E0E7FF',
+  grey400: '#94A3B8',
+  grey600: '#64748B',
+  grey900: '#1E1B4B',
+  green700: '#1C6B3F', // success and positive financial indicators only
   green50: '#E7F4EC',
   amber700: '#8A5300', // approaching (6.1:1)
   amber50: '#FFF4E0',
-  red700: '#DC2626',
-  red50: '#FEF2F2',
+  red700: '#B3261E',
+  red50: '#FCEBEA',
   blue700: '#1F5FA8', // information
   blue50: '#E8F0FA',
 } as const;
 
 export const colors = {
-  primary: palette.teal900,
-  primaryPressed: palette.teal900,
-  primarySoft: palette.teal100,
-  primaryTint: palette.teal50,
+  primary: palette.indigo700,
+  primaryPressed: palette.indigo900,
+  primarySoft: palette.indigo50,
+  primaryTint: palette.indigo50, // legacy selected-surface alias
+  secondaryAccent: palette.indigo600,
+  accentLight: palette.indigo100,
+  chartBar: palette.indigo300,
+  onPrimaryMuted: palette.indigo200,
   onPrimary: palette.white,
 
   background: palette.grey50,
@@ -53,8 +61,11 @@ export const colors = {
   dangerSoft: palette.red50,
   info: palette.blue700,
   infoSoft: palette.blue50,
+  income: palette.green700,
+  expense: palette.grey900,
+  neutralBalance: palette.grey900,
 
-  overlay: 'rgba(20, 33, 43, 0.45)',
+  overlay: 'rgba(30, 27, 75, 0.45)',
 } as const;
 
 export const fontSize = { xs: 12, sm: 14, md: 16, lg: 18, xl: 22, xxl: 28, display: 34 } as const;
