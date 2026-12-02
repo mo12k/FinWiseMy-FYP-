@@ -42,7 +42,7 @@ export function RegisterScreen({navigation}: Props) {
 
   return (
     <AppScreen safeTop>
-      <Header icon="user" title="Create your account" subtitle="It takes about a minute. All wallet money in FinWiseMY is simulated." />
+      <Header icon="user" title="Create your account" subtitle="It takes about a minute. Set up your FinWiseMY account." />
       {banner ? <Banner tone={banner.tone} message={banner.text} onClose={banner.tone === 'danger' ? () => setBanner(null) : undefined} /> : null}
       <FormSection>
         <TextField label="Email" icon="mail" value={form.email} onChangeText={set('email')} error={errors.email}

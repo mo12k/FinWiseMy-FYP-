@@ -22,14 +22,14 @@ export const palette = {
   green50: '#E7F4EC',
   amber700: '#8A5300', // approaching (6.1:1)
   amber50: '#FFF4E0',
-  red700: '#E11D48',
+  red700: '#DC2626',
   red50: '#FEF2F2',
   blue700: '#1F5FA8', // information
   blue50: '#E8F0FA',
 } as const;
 
 export const colors = {
-  primary: palette.teal700,
+  primary: palette.teal900,
   primaryPressed: palette.teal900,
   primarySoft: palette.teal100,
   primaryTint: palette.teal50,

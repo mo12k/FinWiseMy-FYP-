@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {AppScreen, AppText, Banner, Button, Card, DemoShortcut, DetailRow, EmptyState, FormSection, Header, StatusBadge, TextField, useToast} from '../../components';
+import {AppScreen, AppText, Banner, Button, Card, DetailRow, EmptyState, FormSection, Header, StatusBadge, TextField, useToast} from '../../components';
 import type {Tone} from '../../components';
 import {UC06} from '../../constants/messages';
 import {useAccountSnapshot, useAccountUIController} from '../../controllers/AccountUIController';
@@ -85,13 +85,6 @@ export function MerchantStatusScreen({navigation, route}: NativeStackScreenProps
         </>
       ) : null}
       {application.status === 'Approved' ? <Button label="Switch Workspace" icon="swap" onPress={() => navigation.navigate('SwitchWorkspace')} /> : null}
-      {controller.demo && application.status === 'Pending' ? (
-        <DemoShortcut title="Demo only: stands in for the administrator">
-          <AppText variant="caption" tone="muted">The administrator portal is not connected yet. Use these to see the other statuses.</AppText>
-          <Button label="Approve my application" variant="secondary" onPress={() => controller.demoDecideApplication('Approved')} />
-          <Button label="Reject my application" variant="secondary" onPress={() => controller.demoDecideApplication('Rejected')} />
-        </DemoShortcut>
-      ) : null}
     </AppScreen>
   );
 }

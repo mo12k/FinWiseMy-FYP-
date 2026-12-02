@@ -1,4 +1,4 @@
-import React, {PropsWithChildren} from 'react';
+import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {colors, radius, space, touchTarget} from '../theme/tokens';
 import {AppText} from './AppText';
@@ -30,15 +30,6 @@ export function DetailRow({label, value}: {label: string; value: string}) {
   );
 }
 
-/** Marks a shortcut that exists only while the placeholder answers (it disappears when the API is connected). */
-export function DemoShortcut({title = 'Demo only', children}: PropsWithChildren<{title?: string}>) {
-  return (
-    <View style={styles.demo}>
-      <AppText variant="caption" tone="muted">{title.toUpperCase()}</AppText>
-      {children}
-    </View>
-  );
-}
 
 const styles = StyleSheet.create({
   row: {minHeight: touchTarget + 8, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm},
@@ -49,5 +40,4 @@ const styles = StyleSheet.create({
   detail: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: space.md, paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: colors.border},
   detailLabel: {flex: 1},
   detailValue: {flex: 1.4, textAlign: 'right'},
-  demo: {gap: space.xs, padding: space.md, borderRadius: radius.lg, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.borderStrong, backgroundColor: colors.surfaceMuted},
 });

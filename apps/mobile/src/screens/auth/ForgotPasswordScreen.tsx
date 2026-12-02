@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {AppScreen, AppText, Banner, Button, DemoShortcut, FormSection, Header, TextField} from '../../components';
+import {AppScreen, AppText, Banner, Button, FormSection, Header, TextField} from '../../components';
 import {useAccountUIController} from '../../controllers/AccountUIController';
 import type {RootStackParamList} from '../../navigation/routeTypes';
 import {useFormView} from '../account/formHooks';
@@ -26,13 +26,6 @@ export function ForgotPasswordScreen({navigation}: Props) {
       </FormSection>
       <Button label={sent ? 'Send Again' : 'Send Reset Link'} onPress={send} loading={form.loading} />
       <Button label="Back to Log In" variant="ghost" onPress={() => navigation.navigate('SignIn')} />
-      {controller.demo ? (
-        <DemoShortcut title="Demo only: the email is not really sent">
-          <AppText variant="caption" tone="muted">These buttons act like opening the link from the email on this phone.</AppText>
-          <Button label="Open the reset link" variant="secondary" onPress={() => navigation.navigate('ResetPassword', {recoveryToken: controller.demoRecoveryToken(false)})} />
-          <Button label="Open an expired link" variant="secondary" onPress={() => navigation.navigate('ResetPassword', {recoveryToken: controller.demoRecoveryToken(true)})} />
-        </DemoShortcut>
-      ) : null}
     </AppScreen>
   );
 }

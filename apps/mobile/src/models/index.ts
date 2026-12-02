@@ -13,6 +13,7 @@ export type WalletTransaction = {
   status: 'Confirmed';
   expenseEligible: boolean;
   category?: string;
+  receiptAttached?: boolean;
 };
 
 export const currency = (amount: number) => `RM ${amount.toLocaleString('en-MY', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;

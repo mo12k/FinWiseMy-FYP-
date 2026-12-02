@@ -14,7 +14,7 @@ export function WelcomeScreen({navigation}: Props) {
       <View style={styles.hero}>
         <View style={styles.mark}><Icon name="wallet" size={32} color={colors.onPrimary} /></View>
         <AppText variant="display" center>FinWiseMY</AppText>
-        <AppText tone="muted" center>Track your wallet, plan budgets and build healthy saving habits. All money in this prototype is simulated.</AppText>
+        <AppText tone="muted" center>Track your wallet, plan budgets and build healthy saving habits. Manage your money with confidence.</AppText>
       </View>
       <View style={styles.actions}>
         <Button label="Log In" onPress={() => navigation.navigate('SignIn')} />

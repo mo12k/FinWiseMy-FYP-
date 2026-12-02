@@ -23,7 +23,7 @@ const initialGoals: SavingsGoal[] = [
   {id: 'travel', name: 'Japan trip', target: 2400, targetDate: '30/09/2027', notes: 'Save for a week in Japan.', contributions: [{id: 'c3', amount: 600, date: '01/11/2026', note: 'Travel fund'}]},
 ];
 const initialTransactions: WalletTransaction[] = [
-  {id: 'tx-food-1', merchant: 'Fresh Mart', type: 'QR payment', date: '17/11/2026', amount: 45, direction: 'outflow', status: 'Confirmed', expenseEligible: true, category: 'Food'},
+  {id: 'tx-food-1', merchant: 'Fresh Mart', type: 'QR payment', date: '17/11/2026', amount: 45, direction: 'outflow', status: 'Confirmed', expenseEligible: true, category: 'Food', receiptAttached: true},
   {id: 'tx-transfer-in', merchant: 'Aiman Rahman', type: 'Transfer received', date: '15/11/2026', amount: 200, direction: 'inflow', status: 'Confirmed', expenseEligible: false},
   {id: 'tx-transport', merchant: 'Rapid Transit', type: 'QR payment', date: '14/11/2026', amount: 170, direction: 'outflow', status: 'Confirmed', expenseEligible: true, category: 'Transport'},
   {id: 'tx-food-2', merchant: 'Campus Cafe & Groceries', type: 'QR payment', date: '12/11/2026', amount: 375, direction: 'outflow', status: 'Confirmed', expenseEligible: true, category: 'Food'},

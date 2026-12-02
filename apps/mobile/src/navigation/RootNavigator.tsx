@@ -14,6 +14,7 @@ import {SignInScreen} from '../screens/auth/LoginScreen';
 import {RegisterScreen} from '../screens/auth/RegisterScreen';
 import {HomeScreen, WalletScreen, BudgetListScreen, SavingsListScreen, MoreScreen} from '../screens/tabs/TabScreens';
 import {CashFlowScreen, SpendingInsightsScreen, CategoryTransactionsScreen, WalletTransactionsScreen, WalletActionScreen} from '../screens/finance/FinanceScreens';
+import {ReceiptScanScreen} from '../screens/finance/ReceiptScanScreen';
 import {BudgetFormScreen, BudgetDetailsScreen, MonthlyReviewScreen, QuarterlyReviewScreen} from '../screens/budgets/BudgetScreens';
 import {SavingsFormScreen, SavingsDetailsScreen, ContributionFormScreen} from '../screens/savings/SavingsScreens';
 import {GuidanceHomeScreen, GuidanceDetailScreen, GuidanceAllocationScreen, IrregularExpenseReviewScreen, SpendingEstimateScreen, NotificationPreferencesScreen} from '../screens/guidance/GuidanceScreens';
@@ -58,6 +59,7 @@ export function RootNavigator() {
     <Root.Screen name="CategoryTransactions" component={CategoryTransactionsScreen} options={{title: 'Category Transactions'}} />
     <Root.Screen name="WalletTransactions" component={WalletTransactionsScreen} options={{title: 'Transactions'}} />
     <Root.Screen name="WalletAction" component={WalletActionScreen} options={({route}) => ({title: route.params.action})} />
+    <Root.Screen name="ReceiptScan" component={ReceiptScanScreen} options={{headerShown: false}} />
     <Root.Screen name="BudgetForm" component={BudgetFormScreen} options={{title: 'Budget'}} />
     <Root.Screen name="BudgetDetails" component={BudgetDetailsScreen} options={{title: 'Budget Details'}} />
     <Root.Screen name="MonthlyReview" component={MonthlyReviewScreen} options={{title: 'Monthly Review'}} />
