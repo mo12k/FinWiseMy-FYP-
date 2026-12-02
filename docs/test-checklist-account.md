@@ -23,7 +23,6 @@ send, so every message can be shown.
 ### Mobile: Register (UC-01)
 | Enter | Result |
 |---|---|
-| Privacy box not ticked | **Create Account** disabled, UC-01 M9 shown |
 | Email `taken@finwisemy.my` | UC-01 M7 under Email |
 | Mobile `012-345 6789` | UC-01 M8 under Mobile number |
 | Email `offline@finwisemy.my` | no-connection banner |
@@ -34,7 +33,6 @@ send, so every message can be shown.
 Log In → **Continue with Google** (the first time only).
 | Enter | Result |
 |---|---|
-| Privacy box not ticked | **Create Account** disabled, UC-01 M9 text |
 | Mobile `12345` | UC-02 M5 under the field |
 | Mobile `012-345 6789` | UC-02 M6 under the field |
 | Valid mobile + ticked | Account created, then **Set Wallet PIN**. The profile shows **no Change password** and says the password is managed by Google (UC-04 A6) |
@@ -105,7 +103,7 @@ User Accounts has 8 placeholder users. `Suspended Test User` starts suspended.
 
 ## Checkpoint 1 checklist (style review)
 - [ ] Mobile **Log In**: the tests in the table above, password show/hide, loading spinner on Log In
-- [ ] Mobile **Register**: every field error appears in red under its field, Create Account disabled until ticked, Read the Privacy Notice link
+- [ ] Mobile **Register**: every field error appears in red under its field
 - [ ] Admin **Log In**: wrong login shows a red banner, the correct login opens Overview
 - [ ] Admin **User Accounts**: search by name, email or mobile number; filter Active/Suspended; empty state + Clear search; Suspend asks for a reason (required); Reactivate; success banner
 - [ ] Admin **theme switch** (sun / monitor / moon, top bar): Light, Match my device and Dark change EVERY page, and the choice is remembered after reload

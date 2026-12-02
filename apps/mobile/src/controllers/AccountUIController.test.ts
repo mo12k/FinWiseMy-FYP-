@@ -18,7 +18,7 @@ function fakeView<F extends string>() {
 
 const validForm: RegistrationInput = {
   email: 'new@example.com', displayName: 'Aisyah', phone: '019-876 5432',
-  password: 'Strong#123', confirmPassword: 'Strong#123', privacyAccepted: true,
+  password: 'Strong#123', confirmPassword: 'Strong#123',
 };
 const instant: AccountService = createPlaceholderAccountService(0);
 
@@ -29,9 +29,9 @@ describe('AccountUIController: UC-01 Register Account', () => {
     const register = jest.fn();
     const local = new AccountUIController({...instant, register});
     const {view, calls} = fakeView<string>();
-    await local.submitRegistration({email: 'bad', displayName: ' ', phone: '12345', password: 'weak', confirmPassword: 'other', privacyAccepted: false}, view);
+    await local.submitRegistration({email: 'bad', displayName: ' ', phone: '12345', password: 'weak', confirmPassword: 'other'}, view);
     expect(calls.fieldErrors.at(-1)).toEqual({
-      email: UC01.M2, displayName: UC01.M3, phone: UC01.M6, password: UC01.M4, confirmPassword: UC01.M5, privacy: UC01.M9,
+      email: UC01.M2, displayName: UC01.M3, phone: UC01.M6, password: UC01.M4, confirmPassword: UC01.M5,
     });
     expect(register).not.toHaveBeenCalled();
   });

@@ -11,9 +11,8 @@ How the current screens map to the View names in the brief (section 3) and to FR
 |---|---|
 | `WelcomeScreen` (auth/WelcomeScreen.tsx) | UC-01 step 1 (Log In or Register) |
 | `RegisterScreen` (auth/RegisterScreen.tsx) | FR-01, UC-01 |
-| `PrivacyNoticeScreen` (auth/PrivacyNoticeScreen.tsx) | UC-01 C4 |
 | `SignInScreen` (auth/LoginScreen.tsx) | FR-02, UC-02 |
-| `GoogleSetupScreen` (auth/GoogleSetupScreen.tsx) | UC-02 A2 (first-time Google: mobile number + privacy notice) |
+| `GoogleSetupScreen` (auth/GoogleSetupScreen.tsx) | UC-02 A2 (first-time Google: mobile number) |
 | `ForgotPasswordScreen`, `ResetPasswordScreen` (auth/) | FR-04, UC-02 A6 |
 | Log Out dialog (`useLogout` in account/formHooks.tsx; used by Profile and More) | FR-03, UC-03 |
 | `ProfileScreen` (account/ProfileScreen.tsx) | FR-05, UC-04 |

@@ -1,5 +1,5 @@
 export type RootStackParamList = {
-  Welcome: undefined; SignIn: {notice?: string; expired?: boolean} | undefined; Register: undefined; ForgotPassword: undefined; PrivacyNotice: undefined;
+  Welcome: undefined; SignIn: {notice?: string; expired?: boolean} | undefined; Register: undefined; ForgotPassword: undefined;
   ResetPassword: {recoveryToken: string}; GoogleSetup: {displayName: string; email: string};
   SetPin: {fromRegistration?: boolean} | undefined; ChangePin: undefined; ForgotPin: undefined; ChangePhone: undefined; ChangePassword: undefined;
   MainTabs: {screen?: keyof MainTabParamList} | undefined;

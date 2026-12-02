@@ -4,7 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {Body, Button, Card, Eyebrow, Progress, Row, Screen, SectionHeader, TransactionRow} from '../../components/ui';
 import {useAccountSnapshot, useAccountUIController} from '../../controllers/AccountUIController';
-import {useDemoStore} from '../../demo/DemoStore';
+import {useAppStore} from '../../store/AppStore';
 import {useLogout} from '../account/formHooks';
 import {budgetRemaining, budgetStatus, budgetUtilisation, confirmedWalletFlow, currency, goalProgress, goalRemaining, goalSaved} from '../../models';
 import type {RootStackParamList} from '../../navigation/routeTypes';
@@ -16,7 +16,7 @@ const useRootNavigation = () => useNavigation<Navigation>();
 
 export function HomeScreen() {
   const navigation = useRootNavigation();
-  const {budgets, goals, unreadNotifications, walletBalance, transactions} = useDemoStore();
+  const {budgets, goals, unreadNotifications, walletBalance, transactions} = useAppStore();
   const profile = useAccountSnapshot();
   const food = budgets.find(item => item.category === 'Food');
   const goal = goals[0];
@@ -40,7 +40,7 @@ function QuickAction({glyph, label, onPress}: {glyph: IconName; label: string; o
 
 export function WalletScreen() {
   const navigation = useRootNavigation();
-  const {walletBalance, transactions} = useDemoStore();
+  const {walletBalance, transactions} = useAppStore();
   const flow = confirmedWalletFlow(transactions);
   const [balanceVisible, setBalanceVisible] = useState(true);
   return <Screen safeTop>
@@ -52,14 +52,14 @@ export function WalletScreen() {
 }
 
 export function BudgetListScreen() {
-  const navigation = useRootNavigation(); const {budgets} = useDemoStore();
+  const navigation = useRootNavigation(); const {budgets} = useAppStore();
   const labels: Record<string,string> = {Food:'Food & Dining',Transport:'Transport',Shopping:'Groceries'};
   const icons: Record<string,IconName> = {Food:'food',Transport:'transport',Shopping:'shopping'};
   return <Screen safeTop contentStyle={styles.listScreen}><View style={styles.pageHeading}><View><Eyebrow>November 2026</Eyebrow><Text style={styles.screenTitle}>Budgets</Text></View><Pressable accessibilityRole="button" onPress={() => navigation.navigate('BudgetForm')} style={styles.createButton}><Icon name="add" size={17} color="#FFFFFF" /><Text style={styles.createButtonText}>Create</Text></Pressable></View><View style={styles.budgetSummary}><View style={styles.budgetSummaryIcon}><Icon name="budget" size={19} color="#FFFFFF" /></View><View style={styles.budgetSummaryCopy}><Text style={styles.budgetSummaryLabel}>Monthly spending plan</Text><Text style={styles.budgetSummaryValue}>{currency(budgets.reduce((sum,item)=>sum+item.spent,0))}<Text style={styles.budgetSummaryTotal}> of {currency(budgets.reduce((sum,item)=>sum+item.limit,0))}</Text></Text></View><Text style={styles.budgetSummaryCount}>{budgets.length} active</Text></View><View style={styles.sectionTitleRow}><Text style={styles.sectionTitle}>Your categories</Text><Text style={styles.sectionCaption}>Tap a category for details</Text></View>{budgets.map(budget => { const usage=budgetUtilisation(budget); const width=`${Math.min(Math.max(usage,0),100)}%` as `${number}%`; const icon=icons[budget.category] ?? 'budget'; const label=labels[budget.category] ?? budget.category; return <Pressable key={budget.id} accessibilityRole="button" onPress={() => navigation.navigate('BudgetDetails',{budgetId:budget.id})} style={({pressed}) => [styles.budgetCard,pressed&&styles.cardPressed]}><View style={styles.budgetCardTop}><View style={[styles.budgetCategoryIcon,budget.category==='Transport'?styles.transportTint:budget.category==='Shopping'?styles.groceryTint:styles.foodTint]}><Icon name={icon} size={20} color={colors.primaryDark} /></View><View style={styles.budgetCategoryCopy}><Text style={styles.budgetCategoryName}>{label}</Text><Text style={styles.budgetCategoryMeta}>{budget.month}</Text></View><View style={[styles.budgetStatusPill,usage>=100&&styles.budgetStatusWarning]}><Text style={styles.budgetStatusText}>{budgetStatus(budget)}</Text></View></View><View style={styles.budgetAmountRow}><Text style={styles.budgetSpent}>{currency(budget.spent)} <Text style={styles.budgetOf}>spent</Text></Text><Text style={styles.budgetLimit}>of {currency(budget.limit)}</Text></View><View style={styles.budgetTrack}><View style={[styles.budgetFill,{width},usage>=100&&styles.budgetFillWarning]} /></View><View style={styles.budgetFooter}><Text style={styles.budgetRemaining}>{currency(Math.max(0,budgetRemaining(budget)))} remaining</Text><Text style={styles.budgetPercent}>{Math.round(usage)}%</Text></View></Pressable>; })}{budgets.length===0?<View style={styles.emptyCard}><Icon name="budget" size={24} color={colors.primary} /><Text style={styles.emptyTitle}>Start with a spending plan</Text><Text style={styles.emptyCopy}>Create a category budget to see your monthly progress here.</Text><Button label="Create a budget" onPress={() => navigation.navigate('BudgetForm')} /></View>:null}<View style={styles.reviewActions}><Button label="Monthly review" variant="secondary" onPress={() => navigation.navigate('MonthlyReview')} /><Button label="Quarterly review" variant="secondary" onPress={() => navigation.navigate('QuarterlyReview')} /></View></Screen>;
 }
 export function SavingsListScreen() {
   const navigation = useRootNavigation();
-  const {goals} = useDemoStore();
+  const {goals} = useAppStore();
   return <Screen safeTop contentStyle={styles.listScreen}>
     <View style={styles.pageHeading}><View><Eyebrow>Build toward what matters</Eyebrow><Text style={styles.screenTitle}>Savings</Text></View><Pressable accessibilityRole="button" onPress={() => navigation.navigate('SavingsForm')} style={styles.createButton}><Icon name="add" size={17} color="#FFFFFF" /><Text style={styles.createButtonText}>New Goal</Text></Pressable></View>
     <View style={styles.savingsHero}><View style={styles.savingsHeroIcon}><Icon name="savings" size={22} color="#FFFFFF" /></View><Text style={styles.savingsHeroTitle}>Small steps add up</Text><Text style={styles.savingsHeroCopy}>Keep your goals in sight and celebrate every milestone.</Text></View>
@@ -81,7 +81,7 @@ export function MoreScreen() {
   return <Screen safeTop contentStyle={styles.settingsScreen}>
     <View style={styles.settingsHeading}><Eyebrow>Manage your experience</Eyebrow><Text style={styles.screenTitle}>Settings</Text><Text style={styles.settingsIntro}>Your account, security, and app preferences.</Text></View>
     <SettingsGroup title="Account"><SettingsOption icon="profile" title="Personal Information" subtitle="Name, phone number, and password" onPress={() => navigation.navigate('Profile')} /><SettingsOption icon="store" title={merchantTitle} subtitle={merchantSubtitle} onPress={openMerchant} />{account.merchantStatus!=='Not applied'?<SettingsOption icon="swap" title="Switch Workspace" subtitle="Personal or merchant workspace" onPress={() => navigation.navigate('SwitchWorkspace')} />:null}</SettingsGroup>
-    <SettingsGroup title="Security"><SettingsOption icon="pin" title="Wallet PIN" subtitle={account.hasPin?'Change or reset your PIN':'Set up your wallet PIN'} onPress={() => navigation.navigate('Security')} /><SettingsOption icon="privacy" title="Privacy & data" subtitle="Review how your information is used" onPress={() => navigation.navigate('PrivacyNotice')} /></SettingsGroup>
+    <SettingsGroup title="Security"><SettingsOption icon="pin" title="Wallet PIN" subtitle={account.hasPin?'Change or reset your PIN':'Set up your wallet PIN'} onPress={() => navigation.navigate('Security')} /></SettingsGroup>
     <SettingsGroup title="Preferences"><SettingsOption icon="notifications" title="Notifications" subtitle="Choose the updates you receive" onPress={() => navigation.navigate('NotificationPreferences')} /><SettingsOption icon="income" title="Cash Flow" subtitle="Review money in and money out" onPress={() => navigation.navigate('CashFlow')} /><SettingsOption icon="budget" title="Spending Insights" subtitle="Explore your spending by category" onPress={() => navigation.navigate('SpendingInsights')} /><SettingsOption icon="info" title="Financial Guidance" subtitle="Tips based on your spending plan" onPress={() => navigation.navigate('GuidanceHome')} /></SettingsGroup>
     <Pressable accessibilityRole="button" accessibilityLabel="Log out" onPress={requestLogout} style={({pressed}) => [styles.logoutButton,pressed&&styles.pressed]}><Icon name="logout" size={19} color="#DC2626" /><Text style={styles.logoutText}>Log Out</Text><Icon name="chevronRight" size={19} color="#DC2626" /></Pressable>{dialog}
   </Screen>;

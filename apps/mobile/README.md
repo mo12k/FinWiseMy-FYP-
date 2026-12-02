@@ -14,5 +14,5 @@ npm.cmd run lint
 npm.cmd test
 ```
 
-Current status: clickable prototype using in-memory demo data (`src/demo/DemoStore.tsx`).
+Current status: clickable prototype using in-memory demo data (`src/store/AppStore.tsx`).
 Supabase Auth and the NestJS API are not connected yet.

@@ -6,7 +6,6 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {MainTabParamList, RootStackParamList} from './routeTypes';
 import {WelcomeScreen} from '../screens/auth/WelcomeScreen';
-import {PrivacyNoticeScreen} from '../screens/auth/PrivacyNoticeScreen';
 import {ForgotPasswordScreen} from '../screens/auth/ForgotPasswordScreen';
 import {ResetPasswordScreen} from '../screens/auth/ResetPasswordScreen';
 import {GoogleSetupScreen} from '../screens/auth/GoogleSetupScreen';
@@ -52,7 +51,6 @@ export function RootNavigator() {
     <Root.Screen name="ResetPassword" component={ResetPasswordScreen} options={{title: 'Reset Password'}} />
     <Root.Screen name="GoogleSetup" component={GoogleSetupScreen} options={{title: 'Create Account'}} />
     <Root.Screen name="SetPin" component={SetPinScreen} options={{title: 'Wallet PIN', headerBackVisible: false}} />
-    <Root.Screen name="PrivacyNotice" component={PrivacyNoticeScreen} options={{title: 'Privacy Notice'}} />
     <Root.Screen name="MainTabs" component={MainTabs} options={{headerShown: false}} />
     <Root.Screen name="CashFlow" component={CashFlowScreen} options={{title: 'Cash Flow'}} />
     <Root.Screen name="SpendingInsights" component={SpendingInsightsScreen} options={{title: 'Spending Insights'}} />

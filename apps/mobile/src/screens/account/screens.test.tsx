@@ -2,10 +2,9 @@ import React from 'react';
 import ReactTestRenderer, {ReactTestInstance} from 'react-test-renderer';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {ToastProvider} from '../../components';
-import {UC01, UC02, UC03, UC05, UC06, UC07} from '../../constants/messages';
+import {UC02, UC03, UC05, UC06, UC07} from '../../constants/messages';
 import {placeholderAccountService} from '../../controllers/account/placeholderAccountService';
 import {WelcomeScreen} from '../auth/WelcomeScreen';
-import {PrivacyNoticeScreen} from '../auth/PrivacyNoticeScreen';
 import {GoogleSetupScreen} from '../auth/GoogleSetupScreen';
 import {ForgotPasswordScreen} from '../auth/ForgotPasswordScreen';
 import {ResetPasswordScreen} from '../auth/ResetPasswordScreen';
@@ -55,13 +54,11 @@ afterEach(async () => {
 });
 
 describe('account screens render', () => {
-  it('shows the welcome, privacy and Google setup screens', async () => {
+  it('shows the welcome and Google setup screens', async () => {
     expect(text(await render(<WelcomeScreen navigation={nav} route={{key: 'w', name: 'Welcome'} as never} />))).toContain('Register');
-    expect(text(await render(<PrivacyNoticeScreen />))).toContain('aggregated spending figures, without personal details');
     const google = await render(<GoogleSetupScreen navigation={nav} route={{key: 'g', name: 'GoogleSetup', params: {displayName: 'Google Demo', email: 'google.demo@example.com'}} as never} />);
     expect(text(google)).toContain('google.demo@example.com');
-    expect(button(google, 'Create Account').props.accessibilityState).toMatchObject({disabled: true});
-    expect(text(google)).toContain(UC01.M9);
+    expect(button(google, 'Create Account').props.accessibilityState).toMatchObject({disabled: false});
   });
 
   it('shows every other account screen without crashing', async () => {
@@ -94,7 +91,7 @@ describe('account screens behave', () => {
     await press(tree, 'Send Reset Link');
     await flush();
     expect(text(tree)).toContain(UC02.M3);
-    expect(text(tree)).toContain('DEMO ONLY');
+    expect(text(tree)).not.toContain('DEMO ONLY');
   });
 
   it('Reset Password shows M7 and a way to get a new link when the link is expired', async () => {

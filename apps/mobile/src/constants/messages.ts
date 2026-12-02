@@ -19,7 +19,7 @@ export const UC01 = {
   M6: 'Please enter a valid Malaysian mobile number.',
   M7: 'This email address is already registered.',
   M8: 'This phone number is already linked to another account.',
-  M9: 'Please accept the privacy notice to continue.',
+  // M9 was removed; M10 keeps its number so the other documents stay valid.
   M10: 'Unable to connect. Please check your internet connection and try again.',
 } as const;
 

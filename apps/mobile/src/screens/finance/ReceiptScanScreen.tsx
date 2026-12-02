@@ -2,14 +2,14 @@ import React, {useState} from 'react';
 import {Alert, Pressable, StyleSheet, Text, View} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {Icon} from '../../components/Icon';
-import {useDemoStore} from '../../demo/DemoStore';
+import {useAppStore} from '../../store/AppStore';
 import type {RootStackParamList} from '../../navigation/routeTypes';
 import {colors} from '../../theme/theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ReceiptScan'>;
 
 export function ReceiptScanScreen({navigation}: Props) {
-  const {transactions} = useDemoStore();
+  const {transactions} = useAppStore();
   const [flashOn, setFlashOn] = useState(false);
   const match = transactions.find(item => item.merchant === 'Fresh Mart' && item.amount === 45) ?? transactions[0];
 

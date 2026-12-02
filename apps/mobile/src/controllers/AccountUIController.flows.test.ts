@@ -35,20 +35,16 @@ describe('UC-02 A2 first-time Google sign-in', () => {
     expect(needs).toHaveBeenCalledWith({status: 'needsAccount', displayName: 'Google Demo', email: 'google.demo@example.com'});
     expect(first.calls.signedIn).toBe(0);
 
-    const invalid = fakeForm<'phone' | 'privacy'>();
-    await controller.completeGoogleAccount('12345', true, invalid.view);
+    const invalid = fakeForm<'phone'>();
+    await controller.completeGoogleAccount('12345', invalid.view);
     expect(invalid.lastFieldErrors()).toEqual({phone: UC02.M5});
 
-    const taken = fakeForm<'phone' | 'privacy'>();
-    await controller.completeGoogleAccount('012-345 6789', true, taken.view);
+    const taken = fakeForm<'phone'>();
+    await controller.completeGoogleAccount('012-345 6789', taken.view);
     expect(taken.lastFieldErrors()).toEqual({phone: UC02.M6});
 
-    const unticked = fakeForm<'phone' | 'privacy'>();
-    await controller.completeGoogleAccount('019-876 5432', false, unticked.view);
-    expect(unticked.lastFieldErrors()).toEqual({privacy: UC01.M9});
-
-    const ok = fakeForm<'phone' | 'privacy'>();
-    await controller.completeGoogleAccount('019-876 5432', true, ok.view);
+    const ok = fakeForm<'phone'>();
+    await controller.completeGoogleAccount('019-876 5432', ok.view);
     expect(ok.calls.signedIn).toBe(1);
 
     const again = fakeForm<never>();

@@ -30,20 +30,19 @@ Message text (M-codes) is copied word for word from the report. Use these exact 
 
 **Basic flow**
 1. User selects Register on the welcome screen.
-2. System shows the registration form and privacy notice link.
+2. System shows the registration form.
 3. User enters email, password (and confirm password), display name, Malaysian mobile number.
-4. User reads the privacy notice and ticks the acceptance checkbox.
-5. User selects Create Account.
-6. System validates email format, password rules, phone format.
-7. System checks the email and phone are not linked to another account.
-8. System creates the account, stores the phone in standard format, shows **M1**.
+4. User selects Create Account.
+5. System validates email format, password rules, phone format.
+6. System checks the email and phone are not linked to another account.
+7. System creates the account, stores the phone in standard format, shows **M1**.
 
 **Alternate flows**
-- A1 Invalid input (step 6): do not create, highlight field(s), show M2 / M3 / M4 / M5 / M6. User corrects and resubmits.
-- A2 Email already registered (step 7): show M7, do not create.
-- A3 Phone already linked (step 7): show M8, do not create. User may enter another number.
-- A4 Privacy notice not accepted: Create Account button stays disabled, show M9.
-- A5 Connection error (step 8): show M10, keep entered details, do not create.
+- A1 Invalid input (step 5): do not create, highlight field(s), show M2 / M3 / M4 / M5 / M6. User corrects and resubmits.
+- A2 Email already registered (step 6): show M7, do not create.
+- A3 Phone already linked (step 6): show M8, do not create. User may enter another number.
+- ~~A4 Privacy notice not accepted: Create Account button stays disabled, show M9.~~ `[REPORT FIX]` remove (no privacy notice)
+- A5 Connection error (step 7): show M10, keep entered details, do not create.
 
 | Code | Message |
 |---|---|
@@ -55,12 +54,12 @@ Message text (M-codes) is copied word for word from the report. Use these exact 
 | M6 | Please enter a valid Malaysian mobile number. |
 | M7 | This email address is already registered. |
 | M8 | This phone number is already linked to another account. |
-| M9 | Please accept the privacy notice to continue. |
+| ~~M9~~ | ~~Please accept the privacy notice to continue.~~ `[REPORT FIX]` remove |
 | M10 | Unable to connect. Please check your internet connection and try again. |
 
-**Constraints:** C1 password rules, handled only by auth service. C2 phone valid, international format, one account. C3 email cannot change. C4 privacy notice must be accepted first; it says only aggregated spending figures without personal details go to the AI service.
+**Constraints:** C1 password rules, handled only by auth service. C2 phone valid, international format, one account. C3 email cannot change.
 
-**Post-conditions:** Account created with privacy acceptance recorded. User is **logged in** and sent to Set Wallet PIN (UC-05).
+**Post-conditions:** Account created. User is **logged in** and sent to Set Wallet PIN (UC-05).
 
 ---
 
@@ -79,7 +78,7 @@ Message text (M-codes) is copied word for word from the report. Use these exact 
 
 **Alternate flows**
 - A1 Continue with Google (step 3): redirect to Google, receive verified identity. If already linked → step 5.
-- A2 First-time Google sign-in: no FinWiseMY account yet → show privacy notice + phone form. User accepts and enters number. System validates format and uniqueness (invalid → M5, linked → M6), creates the account, continues at step 6.
+- A2 First-time Google sign-in: no FinWiseMY account yet → show phone form. User enters number. System validates format and uniqueness (invalid → M5, linked → M6), creates the account, continues at step 6.
 - A3 Empty fields (step 3): show M8, do not send request.
 - A4 Incorrect credentials (step 4): show M1 without revealing whether the email exists. Repeated attempts limited by auth rate limit.
 - A5 Account suspended (step 5): end login attempt, show M2.
@@ -100,7 +99,7 @@ Message text (M-codes) is copied word for word from the report. Use these exact 
 
 **Constraints:** C1 rate-limited, no email enumeration. C2 reset link single-use, 15 min. C3 new password follows NFR-01. C4 re-login after 30 min idle. C5 phone linked to one account only.
 
-**Post-conditions:** Logged in with active session, dashboard shown. First-time Google → account created with phone + privacy acceptance. After reset → new password replaces old.
+**Post-conditions:** Logged in with active session, dashboard shown. First-time Google → account created with phone. After reset → new password replaces old.
 
 ---
 

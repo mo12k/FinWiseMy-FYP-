@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactTestRenderer, {ReactTestInstance} from 'react-test-renderer';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
-import {UC01} from '../../constants/messages';
 import {RegisterScreen} from './RegisterScreen';
 
 type Props = React.ComponentProps<typeof RegisterScreen>;
@@ -20,15 +19,10 @@ async function render() {
 const byRole = (tree: ReactTestRenderer.ReactTestRenderer, role: string, label: string): ReactTestInstance =>
   tree.root.find(node => node.props.accessibilityRole === role && node.props.accessibilityLabel === label && typeof node.props.onPress === 'function');
 
-describe('RegisterScreen (UC-01 A4)', () => {
-  it('keeps Create Account disabled and shows M9 until the privacy notice is accepted', async () => {
+describe('RegisterScreen (UC-01)', () => {
+  it('has an enabled Create Account button and no consent checkbox', async () => {
     const tree = await render();
-    expect(byRole(tree, 'button', 'Create Account').props.accessibilityState).toMatchObject({disabled: true});
-    expect(JSON.stringify(tree.toJSON())).toContain(UC01.M9);
-
-    await ReactTestRenderer.act(async () => byRole(tree, 'checkbox', 'I have read and accept the Privacy Notice').props.onPress());
-
     expect(byRole(tree, 'button', 'Create Account').props.accessibilityState).toMatchObject({disabled: false});
-    expect(JSON.stringify(tree.toJSON())).not.toContain(UC01.M9);
+    expect(JSON.stringify(tree.toJSON())).not.toMatch(/Priv\w+ Notice/);
   });
 });

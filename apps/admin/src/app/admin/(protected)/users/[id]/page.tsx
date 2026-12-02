@@ -54,7 +54,7 @@ export default function UserDetailsPage() {
             ...(account.suspensionReason ? [{label: "Reason for suspension", value: account.suspensionReason}] : []),
           ]} />
         </Section>
-        <Section title="Privacy" description="What administrators can and cannot see.">
+        <Section title="Data visibility" description="What administrators can and cannot see.">
           <DetailList items={[{label: "Passwords and wallet PINs", value: <StatusBadge tone="neutral" label="Never shown" />}, {label: "Individual financial records", value: <StatusBadge tone="neutral" label="Never shown" />}]} />
           <p style={{marginTop: "var(--space-md)", display: "flex", gap: "var(--space-xs)", alignItems: "center", color: "var(--color-text-muted)", fontSize: "var(--font-sm)"}}><ShieldCheck size={16} aria-hidden />Only account details are shown on this page.</p>
         </Section>

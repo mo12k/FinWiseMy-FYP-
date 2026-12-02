@@ -2,7 +2,7 @@ import React, {useMemo, useState} from 'react';
 import {Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {Body, Button, Card, Eyebrow, Progress, Row, Screen, SectionHeader, Title, TransactionRow} from '../../components/ui';
-import {useDemoStore} from '../../demo/DemoStore';
+import {useAppStore} from '../../store/AppStore';
 import {confirmedExpenseByCategory, confirmedWalletFlow, currency, percentageOf} from '../../models';
 import type {RootStackParamList} from '../../navigation/routeTypes';
 import {colors} from '../../theme/theme';
@@ -12,7 +12,7 @@ type Props<Name extends keyof RootStackParamList> = NativeStackScreenProps<RootS
 
 export function CashFlowScreen({navigation}: Props<'CashFlow'>) {
   const [period, setPeriod] = useState('This Month');
-  const {openingWalletBalance, walletBalance, transactions} = useDemoStore();
+  const {openingWalletBalance, walletBalance, transactions} = useAppStore();
   const flow = confirmedWalletFlow(transactions);
   const topUps = transactions.filter(item => item.type === 'Top up').reduce((sum, item) => sum + item.amount, 0);
   const received = transactions.filter(item => item.type === 'Transfer received').reduce((sum, item) => sum + item.amount, 0);
@@ -22,7 +22,7 @@ export function CashFlowScreen({navigation}: Props<'CashFlow'>) {
 }
 
 export function SpendingInsightsScreen({navigation}: Props<'SpendingInsights'>) {
-  const {transactions} = useDemoStore();
+  const {transactions} = useAppStore();
   const totals = confirmedExpenseByCategory(transactions);
   const categories = Object.entries(totals).map(([name, amount]) => ({name, amount}));
   const expenseTotal = categories.reduce((sum, item) => sum + item.amount, 0);
@@ -30,7 +30,7 @@ export function SpendingInsightsScreen({navigation}: Props<'SpendingInsights'>) 
 }
 
 export function CategoryTransactionsScreen({route}: Props<'CategoryTransactions'>) {
-  const {transactions} = useDemoStore();
+  const {transactions} = useAppStore();
   const shown = transactions.filter(item => item.category === route.params.category && item.expenseEligible);
   const total = shown.reduce((sum, item) => sum + item.amount, 0);
   return <Screen><Eyebrow>Confirmed expense spending</Eyebrow><Title>{route.params.category}</Title><Card accent><Row label="November total" value={currency(total)} /><Body muted>This total uses confirmed, expense-eligible wallet records.</Body></Card><SectionHeader title="Transactions" /><Card compact>{shown.length ? shown.map(item => <TransactionRow key={item.id} transaction={item} />) : <Body muted>No confirmed transactions in this category.</Body>}</Card></Screen>;
@@ -38,7 +38,7 @@ export function CategoryTransactionsScreen({route}: Props<'CategoryTransactions'
 
 type TransactionFilter = 'All' | 'Money in' | 'Money out';
 export function WalletTransactionsScreen() {
-  const {transactions} = useDemoStore();
+  const {transactions} = useAppStore();
   const [filter, setFilter] = useState<TransactionFilter>('All');
   const shown = useMemo(() => transactions.filter(item => filter === 'All' || (filter === 'Money in' ? item.direction === 'inflow' : item.direction === 'outflow')), [filter, transactions]);
   return <Screen><Eyebrow>November 2026</Eyebrow><Title>Transactions</Title><View style={styles.pills}>{(['All', 'Money in', 'Money out'] as TransactionFilter[]).map(item => <FilterPill key={item} label={item} selected={filter === item} onPress={() => setFilter(item)} />)}</View><Card compact>{shown.map(transaction => <TransactionRow key={transaction.id} transaction={transaction} />)}</Card><Body muted>Your recent wallet activity, all in one place.</Body></Screen>;

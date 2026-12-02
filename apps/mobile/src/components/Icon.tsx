@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   AlertCircle, AlertTriangle, ArrowDownLeft, ArrowLeft, ArrowLeftRight, ArrowUpRight, Banknote, Bell, Briefcase, CarFront, ChartPie, Check, CheckCircle2, ChevronRight, CircleUserRound, Coffee, Copy, CreditCard, Eye, EyeOff, FileText, Flashlight, House, Image, Inbox,
-  Info, KeyRound, Landmark, Lock, LockKeyhole, LogOut, Mail, Paperclip, Pencil, PiggyBank, Phone, Plus, PlusCircle, QrCode, ScanLine, Search, Send, Share2, ShoppingBag, Settings2, Shield, ShieldCheck, Store, User, UserRound, Wallet, XCircle,
+  Info, KeyRound, Landmark, Lock, LockKeyhole, LogOut, Mail, Paperclip, Pencil, PiggyBank, Phone, Plus, PlusCircle, QrCode, ScanLine, Search, Send, Share2, ShoppingBag, Settings2, ShieldCheck, Store, User, UserRound, Wallet, XCircle,
 } from 'lucide-react-native';
 import {colors} from '../theme/tokens';
 
@@ -43,7 +43,6 @@ const icons = {
   settings: Settings2,
   profile: UserRound,
   notifications: Bell,
-  privacy: Shield,
   pin: LockKeyhole,
   scan: ScanLine,
   send: Send,

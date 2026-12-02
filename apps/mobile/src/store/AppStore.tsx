@@ -3,14 +3,15 @@ import {Budget, Contribution, SavingsGoal, WalletTransaction} from '../models';
 
 type BudgetInput = Omit<Budget, 'id' | 'originalLimit' | 'spent'> & {id?: string};
 type GoalInput = Omit<SavingsGoal, 'id' | 'contributions'> & {id?: string};
-type DemoStoreValue = {
+type AppStoreValue = {
   budgets: Budget[]; saveBudget: (input: BudgetInput) => {ok: boolean; id?: string; message?: string}; deleteBudget: (id: string) => void;
   goals: SavingsGoal[]; saveGoal: (input: GoalInput) => string;
   saveContribution: (goalId: string, contribution: Contribution) => void; deleteContribution: (goalId: string, contributionId: string) => void;
   unreadNotifications: number; markNotificationsRead: () => void;
   walletBalance: number; openingWalletBalance: number; transactions: WalletTransaction[];
+  addTransaction: (input: Omit<WalletTransaction, 'id' | 'status'>) => {ok: boolean; message?: string};
 };
-const DemoStore = createContext<DemoStoreValue | undefined>(undefined);
+const AppStore = createContext<AppStoreValue | undefined>(undefined);
 const initialBudgets: Budget[] = [
   {id: 'food', category: 'Food', month: 'November 2026', limit: 500, originalLimit: 500, spent: 420, threshold: 80},
   {id: 'transport', category: 'Transport', month: 'November 2026', limit: 200, originalLimit: 200, spent: 170, threshold: 80},
@@ -32,11 +33,20 @@ const initialTransactions: WalletTransaction[] = [
   {id: 'tx-topup', merchant: 'Wallet top up', type: 'Top up', date: '01/11/2026', amount: 1000, direction: 'inflow', status: 'Confirmed', expenseEligible: false},
 ];
 
-export function DemoStoreProvider({children}: PropsWithChildren) {
+export function AppStoreProvider({children}: PropsWithChildren) {
   const [budgets, setBudgets] = useState(initialBudgets);
   const [goals, setGoals] = useState(initialGoals);
   const [unreadNotifications, setUnreadNotifications] = useState(2);
-  const saveBudget: DemoStoreValue['saveBudget'] = input => {
+  const [transactions, setTransactions] = useState(initialTransactions);
+  const openingWalletBalance = 450;
+  const walletBalance = transactions.reduce((sum, item) => sum + (item.direction === 'inflow' ? item.amount : -item.amount), openingWalletBalance);
+  const addTransaction: AppStoreValue['addTransaction'] = input => {
+    if (input.direction === 'outflow' && input.amount > walletBalance) return {ok: false, message: 'Insufficient wallet balance.'};
+    setTransactions(current => [{...input, id: `tx-${Date.now()}`, status: 'Confirmed'}, ...current]);
+    if (input.direction === 'outflow' && input.expenseEligible && input.category) setBudgets(current => current.map(item => item.category === input.category ? {...item, spent: item.spent + input.amount} : item));
+    return {ok: true};
+  };
+  const saveBudget: AppStoreValue['saveBudget'] = input => {
     const duplicate = budgets.find(item => item.category === input.category && item.month === input.month && item.id !== input.id);
     if (duplicate) return {ok: false, id: duplicate.id, message: 'A budget already exists for this category and month.'};
     const existing = budgets.find(item => item.id === input.id);
@@ -45,18 +55,18 @@ export function DemoStoreProvider({children}: PropsWithChildren) {
     setBudgets(current => existing ? current.map(item => item.id === id ? next : item) : [...current, next]);
     return {ok: true, id};
   };
-  const saveGoal: DemoStoreValue['saveGoal'] = input => {
+  const saveGoal: AppStoreValue['saveGoal'] = input => {
     const existing = goals.find(item => item.id === input.id); const id = input.id ?? `goal-${Date.now()}`;
     const next: SavingsGoal = {...input, id, contributions: existing?.contributions ?? []};
     setGoals(current => existing ? current.map(item => item.id === id ? next : item) : [...current, next]); return id;
   };
-  const value: DemoStoreValue = {budgets, saveBudget,
+  const value: AppStoreValue = {budgets, saveBudget,
     deleteBudget: (id: string) => setBudgets(current => current.filter(item => item.id !== id)), goals, saveGoal,
     saveContribution: (goalId: string, contribution: Contribution) => setGoals(current => current.map(goal => goal.id === goalId ? {...goal, contributions: goal.contributions.some(item => item.id === contribution.id) ? goal.contributions.map(item => item.id === contribution.id ? contribution : item) : [...goal.contributions, contribution]} : goal)),
     deleteContribution: (goalId: string, contributionId: string) => setGoals(current => current.map(goal => goal.id === goalId ? {...goal, contributions: goal.contributions.filter(item => item.id !== contributionId)} : goal)),
     unreadNotifications, markNotificationsRead: () => setUnreadNotifications(0),
-    walletBalance: 850, openingWalletBalance: 450, transactions: initialTransactions,
+    walletBalance, openingWalletBalance, transactions, addTransaction,
   };
-  return <DemoStore.Provider value={value}>{children}</DemoStore.Provider>;
+  return <AppStore.Provider value={value}>{children}</AppStore.Provider>;
 }
-export function useDemoStore() { const value = useContext(DemoStore); if (!value) throw new Error('useDemoStore must be used inside DemoStoreProvider'); return value; }
+export function useAppStore() { const value = useContext(AppStore); if (!value) throw new Error('useAppStore must be used inside AppStoreProvider'); return value; }

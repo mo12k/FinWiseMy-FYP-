@@ -23,7 +23,7 @@ describe('account messages', () => {
   const useCaseCodes = Object.keys(MESSAGES).filter(code => code.startsWith('UC'));
 
   it('has every M-code of UC-01..UC-07 word for word, and no extra ones', () => {
-    expect(Object.keys(fromDocument).length).toBe(50); // UC01 10, UC02 10, UC03 2, UC04 12, UC05 10, UC06 4, UC07 2
+    expect(Object.keys(fromDocument).length).toBe(49); // UC01 9 (no M9), UC02 10, UC03 2, UC04 12, UC05 10, UC06 4, UC07 2
     expect(useCaseCodes.sort()).toEqual(Object.keys(fromDocument).sort());
     for (const code of useCaseCodes) expect([code, MESSAGES[code as keyof typeof MESSAGES]]).toEqual([code, fromDocument[code]]);
   });

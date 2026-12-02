@@ -47,14 +47,19 @@ export class AccountUIController {
   subscribe(listener: () => void): () => void { return this.service.subscribe(listener); }
 
   /* ---------- UC-01 Register Account ---------- */
-  async submitRegistration(form: RegistrationInput, view: AccountView<RegistrationField | 'confirmPassword'>): Promise<void> {
+  /** The form checks of UC-01 step 6. Returns one message code per failing field. */
+  validateRegistration(form: RegistrationInput): Partial<Record<RegistrationField | 'confirmPassword', MessageCode>> {
     const errors: Partial<Record<RegistrationField | 'confirmPassword', MessageCode>> = {};
     if (!isValidEmail(form.email)) errors.email = 'UC01_M2';
     if (!form.displayName.trim()) errors.displayName = 'UC01_M3';
     if (!toMalaysianMobile(form.phone)) errors.phone = 'UC01_M6';
     if (!meetsPasswordRules(form.password)) errors.password = 'UC01_M4';
     if (form.confirmPassword !== form.password) errors.confirmPassword = 'UC01_M5';
-    if (!form.privacyAccepted) errors.privacy = 'UC01_M9';
+    return errors;
+  }
+
+  async submitRegistration(form: RegistrationInput, view: AccountView<RegistrationField | 'confirmPassword'>): Promise<void> {
+    const errors = this.validateRegistration(form);
     view.showFieldErrors(toText(errors));
     if (Object.keys(errors).length > 0) return;
 
@@ -89,16 +94,15 @@ export class AccountUIController {
     view.onSignedIn(result.value.user);
   }
 
-  /** UC-02 A2: first-time Google sign-in. Privacy notice accepted + Malaysian mobile number. */
-  async completeGoogleAccount(phone: string, privacyAccepted: boolean, view: AccountView<'phone' | 'privacy'>): Promise<void> {
-    const errors: Partial<Record<'phone' | 'privacy', MessageCode>> = {};
+  /** UC-02 A2: first-time Google sign-in. Malaysian mobile number. */
+  async completeGoogleAccount(phone: string, view: AccountView<'phone'>): Promise<void> {
+    const errors: Partial<Record<'phone', MessageCode>> = {};
     if (!toMalaysianMobile(phone)) errors.phone = 'UC02_M5';
-    if (!privacyAccepted) errors.privacy = 'UC01_M9'; // same sentence as UC-01 A4
     view.showFieldErrors(toText(errors));
     if (Object.keys(errors).length > 0) return;
 
     view.setLoading(true);
-    const result = await this.service.completeGoogleAccount(phone, privacyAccepted);
+    const result = await this.service.completeGoogleAccount(phone);
     view.setLoading(false);
     if (!result.ok) return showFailure(view, result.code, result.field);
     view.onSignedIn(result.value);

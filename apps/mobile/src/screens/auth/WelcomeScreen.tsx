@@ -19,7 +19,6 @@ export function WelcomeScreen({navigation}: Props) {
       <View style={styles.actions}>
         <Button label="Log In" onPress={() => navigation.navigate('SignIn')} />
         <Button label="Register" variant="secondary" onPress={() => navigation.navigate('Register')} />
-        <Button label="Privacy Notice" variant="ghost" icon="shield" onPress={() => navigation.navigate('PrivacyNotice')} />
       </View>
     </AppScreen>
   );

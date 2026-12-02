@@ -40,7 +40,7 @@ All other screens (budgets, savings, guidance, notifications, wallet) keep using
 - **Wrong login (NFR-03):** wrong email and wrong password both return the same message (UC-02 M1). Because every login reaches Supabase from our backend's single address, Supabase's own rate limit would treat all users as one. So our backend also limits login and forgot-password attempts **per phone/IP and per email** (`@nestjs/throttler`).
 - **Google sign-in:** the app shows the normal Google account picker and gets a Google *ID token*. It sends the token to the backend, which calls Supabase `signInWithIdToken`.
   - **Returning user** (a `users` row exists): logged in.
-  - **First time** (UC-02 A2): the backend answers `needsAccount: true`. The app shows the privacy notice and the phone form. The app then calls `POST /accounts/register/google` with the phone and privacy acceptance, and only then is the FinWiseMY account (`users` row) created. Display name is taken from the Google profile.
+  - **First time** (UC-02 A2): the backend answers `needsAccount: true`. The app shows the phone form. The app then calls `POST /accounts/register/google` with the phone, and only then is the FinWiseMY account (`users` row) created. Display name is taken from the Google profile.
 - **Forgot password by link (UC-02 A6):**
   1. The backend asks Supabase to send the reset email.
   1. The backend asks Supabase to send the reset email (`resetPasswordForEmail`, `redirectTo = finwisemy://reset-password`). Emails go through custom SMTP (Gmail). The Reset Password template is FinWiseMY-branded and keeps `{{ .ConfirmationURL }}` as the link.
@@ -61,7 +61,7 @@ File: `supabase/migrations/<timestamp>_account_management.sql`. It only **adds**
 
 | Table | Columns | Notes |
 |---|---|---|
-| `users` | `id uuid PK = auth.users.id`, `email text` (not editable, UC-01 C3), `display_name text not null`, `phone_e164 text unique not null`, `estimated_monthly_income_sen bigint null` (≥ 0), `account_status ('active','suspended') default 'active'`, `is_admin boolean default false`, `current_workspace ('personal','merchant') default 'personal'`, `privacy_accepted_at timestamptz not null`, `last_active_at timestamptz`, `created_at`, `updated_at` | `phone_e164` is now **not null**, because a Google user only gets a row after adding a phone. The unique index enforces NFR-09. `account_status` and `is_admin` are for FR-33/35 later. There is **no password column** |
+| `users` | `id uuid PK = auth.users.id`, `email text` (not editable, UC-01 C3), `display_name text not null`, `phone_e164 text unique not null`, `estimated_monthly_income_sen bigint null` (≥ 0), `account_status ('active','suspended') default 'active'`, `current_workspace ('personal','merchant') default 'personal'`, `last_active_at timestamptz`, `created_at`, `updated_at` | `phone_e164` is now **not null**, because a Google user only gets a row after adding a phone. The unique index enforces NFR-09. `account_status` is for FR-33/35 later. PIN fields live in `wallet_pins` and admins in `admins` (separate tables, later migrations). There is **no password column** |
 | `wallet_pins` | `user_id uuid PK FK users`, `pin_hash text not null` (bcrypt), `failed_attempts int default 0`, `locked_until timestamptz null`, `updated_at` | The PIN itself is never stored. A successful reset sets `failed_attempts = 0`, `locked_until = null` |
 | `merchant_applications` | `id uuid PK`, `user_id FK`, `business_name`, `business_type`, `business_category`, `status ('pending','approved','rejected')`, `rejection_reason null`, `submitted_at`, `reviewed_at null`, `reviewed_by FK users null` | A resubmission creates a **new row** (history kept). A partial unique index allows only one *pending* application per user (UC-06 C1). There is no contact column |
 | `merchants` | `id uuid PK`, `merchant_code text unique` (e.g. `MY-M-00042`), `user_id FK unique`, `business_name`, `business_type`, `business_category`, `status ('active') default 'active'`, `approved_at` | Created when an admin approves (FR-36, later). The merchant profile (UC-07) shows these, **plus email and phone from `users`** |
@@ -113,7 +113,7 @@ account/
 | UC-01 | `POST /register` → `AuthenticationService.registerAccount(dto)`, which uses `UserModel.existsByEmailOrPhone()`, `SupabaseAuthGateway.signUp()`, `UserModel.create()`, and returns a session (logged in). **No half-created accounts:** if `UserModel.create()` fails after sign-up, the service deletes the Supabase auth user (`SupabaseAuthGateway.deleteUser()`). If two people register at the same moment, a unique-index violation on `phone_e164` → **UC01_M8** and on `email` → **UC01_M7**, never a 500 | M1, M2–M9 |
 | UC-02 | `POST /login` → `loginWithPassword()` | M1, M2 |
 | UC-02 | `POST /login/google` → `loginWithGoogle(idToken)` → session, or `needsAccount` | M2 |
-| UC-02 A2 | `POST /register/google` → `registerGoogleAccount(phone, privacyAccepted)` | M5, M6 |
+| UC-02 A2 | `POST /register/google` → `registerGoogleAccount(phone)` | M5, M6 |
 | UC-02 A6 | `POST /password/forgot` → `requestPasswordReset(email)` (always M3) | M3 |
 | UC-02 A6 | `POST /password/reset` → `resetPasswordWithLink(recoveryToken, newPassword)` | M4, M7, M9 |
 | UC-02/03 | `POST /session/refresh` → `refreshSession()` | UC03_M2 |
@@ -143,7 +143,7 @@ api/accountApi.ts            one function per endpoint
 session/sessionStore.ts      tokens in secure storage (react-native-keychain)
 session/idleTimer.ts         30-minute idle sign-out -> UC03_M2
 controllers/AccountUIController.ts
-   submitRegistration(form), submitLogin(email, password), signInWithGoogle(), completeGoogleAccount(phone, privacy),
+   submitRegistration(form), submitLogin(email, password), signInWithGoogle(), completeGoogleAccount(phone),
    requestPasswordReset(email), submitNewPassword(recoveryToken, pw, confirm), confirmLogout(), logout(),
    loadProfile(), saveProfile(), changePhone(newPhone, reauth), changePassword(current, new, confirm),
    setPin(pin, confirm), skipPinForNow(), changePin(current, new, confirm), resetPin(reauth, new, confirm),
@@ -154,11 +154,10 @@ constants/messages.ts        all M-codes from UC-01..UC-07, grouped by UC, word 
 ```
 **AccountUI screens** (current files updated, new ones added):
 - `auth/AuthScreens.tsx`:
-  - Register: email, password + confirm, display name, mobile number, and the privacy checkbox (**Create Account disabled until ticked**, M9).
+  - Register: email, password + confirm, display name, mobile number.
   - Log In: email/password and Google.
   - Forgot Password, plus Reset Password opened from the email link.
-- New `auth/GoogleAccountSetupScreen.tsx`: privacy notice + phone for a first-time Google user.
-- `PrivacyNoticeScreen` (in `auth/AuthScreens.tsx`), opened from the privacy link on **Register** and on **Google account setup**. It must say that **only aggregated spending figures without personal details are sent to the AI service** (UC-01 C4).
+- New `auth/GoogleAccountSetupScreen.tsx`: phone for a first-time Google user.
 - `account/AccountScreens.tsx`:
   - Profile: shows the email but not as editable. Edit display name and income. Change Phone. Change Password (hidden for Google-only accounts).
   - Log Out with the M1 confirmation.
@@ -206,7 +205,7 @@ Supabase dashboard menu names change sometimes. If you can't find a setting, tel
 **Slice 1: UC-01 to UC-03** (register, log in, Google, forgot password, log out)
 - **A4, backend:** register (with clean-up and race handling), login, Google + first-time Google account, forgot/reset by link, session refresh (checks idle, never updates activity), logout, plus Vitest tests.
 - **A8, mobile foundation:** config, `httpClient`, `accountApi`, `sessionStore`, `idleTimer`, `AccountUIController` (Jest tests with a fake API and a fake view).
-- **A9, mobile screens:** UC-01 to UC-03, Privacy Notice, Google setup, the reset-link deep link (Android intent filter for `finwisemy://reset-password`; the Reset Password screen reads `access_token`, or `error_code` → M7, from the link). Remove the "Enter Demo User" shortcut. Add checklist sections for UC-01..03.
+- **A9, mobile screens:** UC-01 to UC-03, Google setup, the reset-link deep link (Android intent filter for `finwisemy://reset-password`; the Reset Password screen reads `access_token`, or `error_code` → M7, from the link). Remove the "Enter Demo User" shortcut. Add checklist sections for UC-01..03.
 - **⏸ STOP:** you test UC-01..UC-03 on your phone and tell me the results.
 
 **Slice 2: UC-04** (profile, phone, password)
@@ -222,7 +221,7 @@ Supabase dashboard menu names change sometimes. If you can't find a setting, tel
 - **A11, docs:** `docs/sequence-call-chains.md` (UC-01..UC-07, the real call order including `SupabaseAuthGateway`, brief §6 rules), an updated `docs/screen-map.md` and the completed `docs/test-checklist-account.md`.
 
 **Unit tests (Vitest, `services/api/src/account/*.spec.ts`, fake Models + fake Supabase gateway):**
-- **UC-01:** duplicate email (M7) and phone (M8), phone formats (`012-345 6789` → `+60123456789`; non-Malaysian rejected), weak password from Supabase → M4, privacy not accepted refused, success returns a session, users-row insert failure deletes the auth user, unique-violation race on phone → UC01_M8 and on email → UC01_M7.
+- **UC-01:** duplicate email (M7) and phone (M8), phone formats (`012-345 6789` → `+60123456789`; non-Malaysian rejected), weak password from Supabase → M4, success returns a session, users-row insert failure deletes the auth user, unique-violation race on phone → UC01_M8 and on email → UC01_M7.
 - **UC-02:** same M1 for a wrong email and a wrong password, suspended → M2, first Google sign-in → `needsAccount` with no row created yet, forgot-password always M3, **even if Supabase reports an email-sending limit or error** (only registered emails get an email, so a different answer would reveal that the email exists), used/expired link → M7.
 - **UC-03 / NFR-04:** idle > 30 min → UC03_M2 and the session ended. `/session/refresh` rejects an idle session but does not move `last_active_at`. `last_active_at` is not rewritten if it is under 1 minute old.
 - **UC-04:** empty name → M11, income −1 or 10.123 → M12, wrong current password → M7, same password → M10, failed re-auth → M5 with the phone unchanged, Google-only account → change password refused.

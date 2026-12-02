@@ -9,8 +9,8 @@ import type {MerchantStatus} from '../../models';
 export type Failure<F extends string = string> = {ok: false; code: MessageCode; field?: F};
 export type Result<T = void, F extends string = string> = ({ok: true} & (T extends void ? {} : {value: T})) | Failure<F>;
 
-export type RegistrationForm = {email: string; password: string; displayName: string; phone: string; privacyAccepted: boolean};
-export type RegistrationField = 'email' | 'password' | 'displayName' | 'phone' | 'privacy';
+export type RegistrationForm = {email: string; password: string; displayName: string; phone: string};
+export type RegistrationField = 'email' | 'password' | 'displayName' | 'phone';
 export type LoginField = 'email' | 'password';
 
 export type Provider = 'password' | 'google';
@@ -57,7 +57,7 @@ export interface AccountService {
   register(form: RegistrationForm): Promise<Result<SignedInUser, RegistrationField>>;
   login(email: string, password: string): Promise<Result<SignedInUser, LoginField>>;
   loginWithGoogle(): Promise<Result<GoogleSignIn>>;
-  completeGoogleAccount(phone: string, privacyAccepted: boolean): Promise<Result<SignedInUser, 'phone' | 'privacy'>>;
+  completeGoogleAccount(phone: string): Promise<Result<SignedInUser, 'phone'>>;
   requestPasswordReset(email: string): Promise<Result>;
   resetPassword(recoveryToken: string, newPassword: string): Promise<Result>;
   logout(): Promise<Result>;
