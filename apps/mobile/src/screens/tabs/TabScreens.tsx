@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {Body, Button, Card, Eyebrow, Progress, Row, Screen, SectionHeader, TransactionRow} from '../../components/ui';
+import {Button, Card, Eyebrow, Progress, Screen, SectionHeader, TransactionRow} from '../../components/ui';
 import {useAccountSnapshot, useAccountUIController} from '../../controllers/AccountUIController';
 import {useAppStore} from '../../store/AppStore';
 import {useLogout} from '../account/formHooks';

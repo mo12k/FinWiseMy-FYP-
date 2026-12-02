@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {AppScreen, AppText, Banner, Button, FormSection, Header, TextField} from '../../components';
+import {AppScreen, Banner, Button, FormSection, Header, TextField} from '../../components';
 import {useAccountUIController} from '../../controllers/AccountUIController';
 import type {RootStackParamList} from '../../navigation/routeTypes';
 import {useFormView} from '../account/formHooks';
