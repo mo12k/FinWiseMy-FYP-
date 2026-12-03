@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {StyleSheet, View} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {AppScreen, AppText, Banner, Button, FormSection, Header, TextField} from '../../components';
+import {AppScreen, AppText, Banner, BrandLogo, Button, FormSection, Header, TextField} from '../../components';
 import {AccountView, useAccountUIController} from '../../controllers/AccountUIController';
 import {UC03} from '../../constants/messages';
 import type {LoginField} from '../../controllers/account/AccountService';
@@ -42,7 +42,10 @@ export function SignInScreen({navigation, route}: Props) {
 
   return (
     <AppScreen safeTop>
-      <Header icon="wallet" title="Welcome back" subtitle="Log in to manage your wallet, budgets and savings." />
+      <View style={styles.heading}>
+        <BrandLogo />
+        <Header title="Welcome back" subtitle="Log in to manage your wallet, budgets and savings." />
+      </View>
       {notice ? <Banner tone="success" message={notice} /> : null}
       {expired ? <Banner tone="info" message={expired} /> : null}
       {error ? <Banner tone="danger" message={error} onClose={() => setError('')} /> : null}
@@ -75,6 +78,7 @@ export function SignInScreen({navigation, route}: Props) {
 }
 
 const styles = StyleSheet.create({
+  heading: {gap: space.md},
   passwordBlock: {gap: space.xxs},
   forgot: {alignSelf: 'flex-end', marginRight: -space.lg},
   actions: {gap: space.md},

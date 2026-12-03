@@ -1,9 +1,9 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {AppScreen, AppText, Button, Icon} from '../../components';
+import {AppScreen, AppText, BrandLogo, Button} from '../../components';
 import type {RootStackParamList} from '../../navigation/routeTypes';
-import {colors, radius, space} from '../../theme/tokens';
+import {space} from '../../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
 
@@ -12,8 +12,7 @@ export function WelcomeScreen({navigation}: Props) {
   return (
     <AppScreen safeTop>
       <View style={styles.hero}>
-        <View style={styles.mark}><Icon name="wallet" size={32} color={colors.onPrimary} /></View>
-        <AppText variant="display" center>FinWiseMY</AppText>
+        <BrandLogo size="hero" />
         <AppText tone="muted" center>Track your wallet, plan budgets and build healthy saving habits. Manage your money with confidence.</AppText>
       </View>
       <View style={styles.actions}>
@@ -26,6 +25,5 @@ export function WelcomeScreen({navigation}: Props) {
 
 const styles = StyleSheet.create({
   hero: {flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.md, paddingVertical: space.xxxl},
-  mark: {width: 72, height: 72, borderRadius: radius.xl, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center'},
   actions: {gap: space.sm},
 });

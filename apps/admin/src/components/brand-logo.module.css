@@ -1,0 +1,21 @@
+/* Coordinates match the display crops in the mobile BrandLogo component. */
+.frame {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.full { width: 11.25rem; aspect-ratio: 1030 / 820; }
+.full.compact { width: 9rem; }
+.artwork { position: absolute; height: auto; max-width: none; }
+.full .artwork { width: 121.747573%; left: -10.679612%; top: -27.439024%; }
+.mark { width: 2.5rem; aspect-ratio: 660 / 620; }
+.mark .artwork { width: 190%; left: -45.454545%; top: -37.096774%; }
+/* Keep the purple wallet untouched; only recolor the lettering below it. */
+.wordmark {
+  display: var(--logo-wordmark-display, none);
+  clip-path: inset(69% 0 0);
+  filter: var(--logo-wordmark-filter, none);
+}

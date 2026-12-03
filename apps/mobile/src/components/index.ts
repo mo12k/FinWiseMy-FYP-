@@ -1,5 +1,6 @@
 /** FinWiseMY mobile design system. New and restyled screens import from here only. */
 export {AppText} from './AppText';
+export {BrandLogo} from './BrandLogo';
 export {Button} from './Button';
 export {TextField} from './TextField';
 export {Icon} from './Icon';

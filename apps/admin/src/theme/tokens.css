@@ -8,24 +8,24 @@
  */
 :root {
   /* Colours */
-  --color-brand-primary: #243b53;    /* fixed Midnight Navy identity in both themes */
-  --color-primary: #243b53;
-  --color-primary-pressed: #192c40;
-  --color-primary-soft: #e8eef5;
-  --color-primary-tint: #e8eef5;      /* legacy selected-surface alias */
-  --color-secondary-accent: #527a9d;
-  --color-accent-light: #dce6ef;
+  --color-brand-primary: #312e81;    /* Royal Indigo, shared with mobile */
+  --color-primary: #312e81;
+  --color-primary-pressed: #1e1b4b;
+  --color-primary-soft: #eef2ff;
+  --color-primary-tint: #eef2ff;      /* legacy selected-surface alias */
+  --color-secondary-accent: #4f46e5;
+  --color-accent-light: #e0e7ff;
   --color-on-primary: #ffffff;
 
-  --color-background: #f6f8fa;
+  --color-background: #f5f7ff;
   --color-surface: #ffffff;
-  --color-surface-muted: #edf1f1;
-  --color-border: #d8e1e3;
-  --color-border-strong: #9aa6ae;
+  --color-surface-muted: #eef2ff;
+  --color-border: #e0e7ff;
+  --color-border-strong: #94a3b8;
 
-  --color-text: #14212b;
-  --color-text-muted: #52616b;
-  --color-text-disabled: #9aa6ae;
+  --color-text: #1e1b4b;
+  --color-text-muted: #64748b;
+  --color-text-disabled: #94a3b8;
 
   --color-success: #1c6b3f;          /* within limit / active */
   --color-success-soft: #e7f4ec;
@@ -36,15 +36,15 @@
   --color-info: #1f5fa8;
   --color-info-soft: #e8f0fa;
   --color-income: #1c6b3f;
-  --color-expense: #14212b;
-  --color-neutral-balance: #14212b;
+  --color-expense: #1e1b4b;
+  --color-neutral-balance: #1e1b4b;
 
-  --color-overlay: rgba(20, 33, 43, 0.45);
-  --color-focus: #1f5fa8;
+  --color-overlay: rgba(30, 27, 75, 0.45);
+  --color-focus: #4f46e5;
 
-  /* Existing login panel gradient remains navy in both themes. */
-  --color-brand-from: #192c40;
-  --color-brand-to: #243b53;
+  /* The login panel uses the same indigo brand in both themes. */
+  --color-brand-from: #1e1b4b;
+  --color-brand-to: #312e81;
   --color-on-brand: #ffffff;
 
   /* Typography */
@@ -78,8 +78,8 @@
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgba(20, 33, 43, 0.04), 0 4px 12px rgba(20, 33, 43, 0.04);
-  --shadow-raised: 0 12px 32px rgba(20, 33, 43, 0.14);
+  --shadow-card: 0 1px 2px rgba(30, 27, 75, 0.04), 0 4px 12px rgba(30, 27, 75, 0.04);
+  --shadow-raised: 0 12px 32px rgba(30, 27, 75, 0.14);
   color-scheme: light;
 
   /* Layout */
@@ -88,26 +88,27 @@
   --control-height: 2.75rem;
 }
 
-/* Dark theme: keep the fixed navy brand token; use approved Ice Blue for readable
- * interaction foregrounds and button fills against dark surfaces. */
+/* Dark theme: indigo surfaces with lighter indigo controls and readable text. */
 :root[data-theme="dark"] {
-  --color-primary: #dce6ef;
-  --color-primary-pressed: #e8eef5;
-  --color-primary-soft: #243b53;
-  --color-primary-tint: #192c40;
-  --color-secondary-accent: #dce6ef;
-  --color-accent-light: #243b53;
-  --color-on-primary: #14212b;
+  --color-primary: #c7d2fe;
+  --color-primary-pressed: #e0e7ff;
+  --color-primary-soft: #312e81;
+  --color-primary-tint: #24204c;
+  --color-secondary-accent: #a5b4fc;
+  --color-accent-light: #373063;
+  --color-on-primary: #1e1b4b;
+  --logo-wordmark-filter: brightness(0) invert(1);
+  --logo-wordmark-display: block;
 
-  --color-background: #0e171b;
-  --color-surface: #162126;
-  --color-surface-muted: #1d2a30;
-  --color-border: #2a3a41;
-  --color-border-strong: #5d727b;
+  --color-background: #100f24;
+  --color-surface: #191730;
+  --color-surface-muted: #232044;
+  --color-border: #39345a;
+  --color-border-strong: #777395;
 
-  --color-text: #e6edf0;
-  --color-text-muted: #9db0b8;
-  --color-text-disabled: #5d727b;
+  --color-text: #eef2ff;
+  --color-text-muted: #b4b7d3;
+  --color-text-disabled: #777395;
 
   --color-success: #6fd39a;
   --color-success-soft: #15301f;
@@ -118,11 +119,11 @@
   --color-info: #8ab8f0;
   --color-info-soft: #172a42;
   --color-income: #6fd39a;
-  --color-expense: #e6edf0;
-  --color-neutral-balance: #e6edf0;
+  --color-expense: #eef2ff;
+  --color-neutral-balance: #eef2ff;
 
   --color-overlay: rgba(0, 0, 0, 0.6);
-  --color-focus: #8ab8f0;
+  --color-focus: #a5b4fc;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-raised: 0 12px 32px rgba(0, 0, 0, 0.5);
   color-scheme: dark;

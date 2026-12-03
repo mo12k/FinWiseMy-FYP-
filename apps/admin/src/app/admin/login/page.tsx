@@ -1,7 +1,8 @@
 "use client";
-import {BarChart3, FileCheck2, Lock, Mail, ShieldCheck, Wallet} from "lucide-react";
+import {BarChart3, FileCheck2, Lock, Mail, ShieldCheck} from "lucide-react";
 import {FormEvent, useState} from "react";
 import {Banner, Button, TextField} from "@/components/ui";
+import {BrandLogo} from "@/components/BrandLogo";
 import {useAdminAuthController} from "@/controllers/AdminPortalUIController";
 import styles from "./login.module.css";
 
@@ -27,7 +28,7 @@ export default function AdminLoginPage() {
   return (
     <main className={styles.page}>
       <section className={styles.brandPanel} aria-hidden>
-        <div className={styles.brand}><span className={styles.brandMark}><Wallet size={22} /></span>FinWiseMY</div>
+        <BrandLogo decorative />
         <div>
           <h1 className={styles.headline}>Administrator portal</h1>
           <p className={styles.lead}>Manage user accounts, review merchant applications and view system reports. Users&apos; private budgets and transactions are never shown here.</p>
@@ -40,6 +41,7 @@ export default function AdminLoginPage() {
       </section>
       <section className={styles.formPanel}>
         <form className={styles.form} onSubmit={submit} noValidate>
+          <div className={styles.formBrand}><BrandLogo compact /></div>
           <div>
             <h2 className={styles.title}>Log in</h2>
             <p className={styles.subtitle}>Use your administrator account.</p>

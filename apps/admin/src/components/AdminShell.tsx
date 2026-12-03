@@ -1,5 +1,5 @@
 "use client";
-import {BarChart3, FileCheck2, LayoutDashboard, LogOut, LucideIcon, SlidersHorizontal, Users, Wallet} from "lucide-react";
+import {BarChart3, FileCheck2, LayoutDashboard, LogOut, LucideIcon, SlidersHorizontal, Users} from "lucide-react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {PropsWithChildren, useState} from "react";
@@ -7,6 +7,7 @@ import {Button} from "@/components/ui";
 import {useAdminAuthController} from "@/controllers/AdminPortalUIController";
 import {AdminDemoStore} from "./AdminDemoStore";
 import {ThemeToggle} from "./ThemeToggle";
+import {BrandLogo} from "./BrandLogo";
 import styles from "./shell.module.css";
 
 const links: Array<{href: string; label: string; icon: LucideIcon}> = [
@@ -30,9 +31,9 @@ export function AdminShell({children}: PropsWithChildren) {
     <AdminDemoStore>
       <div className={styles.shell}>
         <aside className={styles.sidebar} aria-label="Main navigation">
-          <div className={styles.brand}>
-            <span className={styles.brandMark}><Wallet size={20} aria-hidden /></span>
-            <span className={styles.brandText}>FinWiseMY<span className={styles.brandSub}>Administrator portal</span></span>
+          <div className={styles.brand} role="img" aria-label="FinWiseMY Administrator portal">
+            <BrandLogo variant="mark" decorative />
+            <span className={styles.brandText} aria-hidden>FinWiseMY<span className={styles.brandSub}>Administrator portal</span></span>
           </div>
           <span className={styles.navLabel}>Manage</span>
           <nav>
@@ -45,7 +46,6 @@ export function AdminShell({children}: PropsWithChildren) {
               );
             })}
           </nav>
-          <p className={styles.sidebarNote}>Prototype with placeholder data. Nothing here is saved when you reload.</p>
         </aside>
         <div className={styles.main}>
           <header className={styles.topbar}>
